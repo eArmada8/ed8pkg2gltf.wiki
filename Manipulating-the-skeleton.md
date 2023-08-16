@@ -1,8 +1,28 @@
 # Manipulating the skeleton
 
-Here is a basic tutorial on how to get the skeleton into and out of Blender for folks who need to modify the skeleton (adding, moving, deleting bones) or weight paint.  *WARNING:* Please note that modifying the skeletons necessitates making new animations for the model.  ***99% of modders should completely ignore this tutorial - the 1% who need this know who you are.***
+Here is a basic tutorial on how to get the skeleton into and out of Blender for folks who want to preview how meshes change with animation, and for those need to modify the skeleton (adding, moving, deleting bones) or weight paint.  This tutorial assumes you have properly [setup the toolset](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial#basic-setup).
+
+## Skeletal rigging and weight painting
+
+For weight painting, you will want to rig your meshes to the skeleton.  *We will ***not*** be using the actual meshes in the glTF file because they cannot be exported.*
+
+1. [Obtain and decompile your model](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial#obtaining-and-decompiling-a-model).  I will be decompiling Juna's Thors Uniform (C_CHR011.pkg).
+
+1. Open the glTF file (chr011.gltf). (File menu -> Import -> glTF (.glb + .gltf))  You can hide or delete the glTF meshes, they cannot be exported.  I generally just delete them.  I also hide the joints, so you can clearly see the bones and mesh.
+
+2. Load your meshes into Blender. (File menu -> Import -> 3DMigoto raw buffers (.vb + .ib)) The meshes are in {Work Folder}/meshes/.  These are the meshes you can make changes to.
+
+3. Select all your meshes (in the list on the upper right, click the top one, then shift-click the bottom one).  Then SHIFT-click on one of the bones (in the scene, NOT on the list).  You should see the meshes outlined in red, and the skeleton outlined in orange.  Press Ctrl-P to parent, and select "Armature Deform."  Do NOT pick any of the "With..." options. 
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/skeleton_tutorial_img/00.png)
+
+The model is rigged!  You can now do what you need to do. 
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/skeleton_tutorial_img/00a.png)
 
 ## Modifying a skeleton in Blender
+
+*WARNING:* Please note that modifying the skeletons necessitates making new animations for the model.  ***99% of modders should completely ignore this tutorial - the 1% who need this know who you are.***
 
 1. [Obtain your model](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial#basic-setup).  Place your .pkg file in a folder with ed8pkg2gltf.py (and lib_fmtibvb.py).  Run ed8pkg2gltf.py and it will decompile the model into a folder with the same name as the .pkg (C_CHR005_C00 in my case) with meshes, textures and metadata.  It will also create a .gltf file in that folder (chr005_c00.gltf in my case).
 
@@ -12,7 +32,7 @@ Here is a basic tutorial on how to get the skeleton into and out of Blender for 
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/skeleton_tutorial_img/02.png)
 
-3. Export the model to FBX.  (Blender will butcher the skeleton if you use gltf.)
+3. Export the model to FBX.  (Blender will butcher the skeleton if you use glTF.)
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/skeleton_tutorial_img/03.png)
 
@@ -28,13 +48,13 @@ Here is a basic tutorial on how to get the skeleton into and out of Blender for 
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/skeleton_tutorial_img/06.png)
 
-7. Open the new FBX file in Noesis, and export as gltf.  Note in my screenshot I saved the blender fbx as untitled.fbx, and noesis exported my new gltf as untitledout.gltf.
+7. Open the new FBX file in Noesis, and export as gltf.  Note in my screenshot I saved the Blender FBX as untitled.fbx, and Noesis exported my new gltf as untitledout.gltf.
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/skeleton_tutorial_img/07.png)
 
 8. Prep the directory for compile (add build_collada.py, extract_from_gltf.py, lib_fmtibvb.py, replace_shader_references.py and write_pkg.py in the folder with metadata.json, in my case D:\Emma\C_CHR005_C00 as you can see above).  Add the compiler files from WorkFolder.zip.
 
-9. Run extract_from_gltf.py.  It will create a folder for each .gltf.  Ignore the folder that was created for the original gltf, we want the folder with the modified skeleton.  (In my case, the original gltf was chr005_c00.gltf so there is a chr005_c00 folder which I deleted, and the folder I want is the untitledout folder.)
+9. Run extract_from_gltf.py.  It will create a folder for each .gltf.  Ignore the folder that was created for the original gltf, we want the folder with the modified skeleton.  (In my case, the original glTF was chr005_c00.gltf so there is a chr005_c00 folder which I deleted, and the folder I want is the untitledout folder.)
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/skeleton_tutorial_img/08.png)
 
@@ -47,11 +67,11 @@ Run build_collada.py, followed by RunMe.bat, as usual.  If all went well, you sh
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/skeleton_tutorial_img/10.png)
 
-Please note that Noesis does not accurately handle the uv maps when converting from fbx to gltf for some reason, as of v4.466.  Therefore the skeleton is accurate but the meshes are not.  If you want to use the meshes from your fbx, export as gltf from Blender instead, and run extract_from_gltf.py on that gltf to get the meshes.  As noted above, Blender does not accurately export the skeleton, so you can use the meshes but not the skeleton.  Which means, yes, if you need both, you need to export twice, once as fbx and once as gltf.
+Please note that Noesis does not accurately handle the uv maps when converting from FBX to glTF for some reason, as of v4.466.  Therefore the skeleton is accurate but the meshes are not.  If you want to use the meshes from your FBX, export as glTF from Blender instead, and run extract_from_gltf.py on that glTF to get the meshes.  As noted above, Blender does not accurately export the skeleton, so you can use the meshes but not the skeleton.  Which means, yes, if you need both, you need to export twice, once as FBX and once as glTF.
 
-## Weight painting
+## Note about weight-painting vs modifying the skeleton
 
-If you need to weight-paint or otherwise actually use the skeleton, import into Blender with gltf.  The bone orientations are a mess in Blender if you import with fbx, as you can see:
+If you need to weight-paint or otherwise actually use the skeleton, import into Blender with glTF.  The bone orientations are a mess in Blender if you import with fbx, as you can see:
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/skeleton_tutorial_img/11.png)
 

@@ -169,7 +169,7 @@ Test your new package.  If all went well, you have a new mod!
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_tutorial_img/05_03.png)
 
-Step 6: Making a DLC package
+## Making a DLC package
 
 Since this is a new costume for Tita, it would be nice to have it as an installable DLC package so that we do not have to replace an existing costume to use it.
 Note that the steps here work for CS3, CS4 and Trails into Reverie, but only if a costume menu exists for the character.  So while I could make a DLC package for Tita in CS3, it would be useless since she does not appear in the costume menu.

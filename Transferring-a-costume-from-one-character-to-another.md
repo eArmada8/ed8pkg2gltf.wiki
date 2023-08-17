@@ -175,9 +175,7 @@ Since this is a new costume for Tita, it would be nice to have it as an installa
 Note that the steps here work for CS3, CS4 and Trails into Reverie, but only if a costume menu exists for the character.  So while I could make a DLC package for Tita in CS3, it would be useless since she does not appear in the costume menu.
 Also note, inevitably mods will start to conflict with each other if ID numbers overlap.  That is a disadvantage of this method, so mod authors should be prepared to change their mods if those mods conflict with popular mods.
 
-First, download my DLC table tools package here: (also at https://github.com/eArmada8/misc_kiseki/tree/main/dlc_tables)
-
-***Need to add download here***
+First, download my DLC table tools package [here](https://github.com/eArmada8/ed8pkg2gltf/raw/main/doc/transfer_tutorial_img/dlc_tables_v1.0.1.zip): (also at https://github.com/eArmada8/misc_kiseki/tree/main/dlc_tables)
 
 To make a DLC, we will need to recreate this folder structure:
 

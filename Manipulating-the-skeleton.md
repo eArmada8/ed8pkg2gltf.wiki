@@ -22,7 +22,7 @@ The model is rigged!  You can now do what you need to do.
 
 ## Modifying a skeleton in Blender
 
-*WARNING:* Please note that modifying the skeletons necessitates making new animations for the model.  ***99% of modders should completely ignore this tutorial - the 1% who need this know who you are.***
+*WARNING:* Please note that modifying the skeletons necessitates making new animations for the model.  ***99% of modders should completely ignore this tutorial - for the 1% who need this: you know who you are.***
 
 1. [Obtain your model](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial#basic-setup).  Place your .pkg file in a folder with ed8pkg2gltf.py (and lib_fmtibvb.py).  Run ed8pkg2gltf.py and it will decompile the model into a folder with the same name as the .pkg (C_CHR005_C00 in my case) with meshes, textures and metadata.  It will also create a .gltf file in that folder (chr005_c00.gltf in my case).
 

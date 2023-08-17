@@ -3,7 +3,7 @@
 - [Basic Modding Tutorial](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial)
   - A basic tutorial that will probably be enough for most modders.  Read this if you want to use Blender to modify existing assets inside a model (*e.g.* change or delete part of a mesh, change a texture, etc.)
 - [Manipulating the skeleton](https://github.com/eArmada8/ed8pkg2gltf/wiki/Manipulating-the-skeleton)
-  - How to rig the skeleton for weight painting, and also how to add / modify / remove bones.  Most modders should *ignore* this, but the tools exist for modders that need these features.
+  - How to rig the skeleton for weight painting, and also how to add / modify / remove bones.  Also a brief tutorial on manipulating locator nodes.  Most modders should *ignore* this, but the tools exist for modders that need these features.
 - [Modifying materials (textures and shaders)](https://github.com/eArmada8/ed8pkg2gltf/wiki/Modifying-materials-(textures-and-shaders))
   - How to change the shader parameters (shininess, lighting, etc etc) or swap them out entirely.
 - [Link to Toolset README](https://github.com/eArmada8/ed8pkg2gltf/blob/main/README.md)

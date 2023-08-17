@@ -93,7 +93,7 @@ Repeat for each mesh you are transferring.  So I did this 3 times for the swimsu
 
 ## Connecting the recipient and donor meshes
 
-Next, let's connect the body to the head.  I'm going to go through this quickly because I've detailed this in the Kuro Shizuna bikini tutorial and it's the same process - if this version is too fast then look at that tutorial.  (and yes, this version expects you to either know the process or read about it in my other tutorial because it is just too tedious to write twice.)
+Next, let's connect the body to the head.
 
 First, scale the model, since Elise is taller than Tita.  Select all three meshes (swimsuit, necklace, body).  Object -> Transform -> Scale, then pull the mesh until neck lines up with the head (I use the chin here to make sure I'm accurate).  Then apply your changes (Object -> Apply -> Scale).
 

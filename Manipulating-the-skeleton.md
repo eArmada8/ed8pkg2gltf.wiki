@@ -1,6 +1,6 @@
 # Manipulating the skeleton
 
-Here is a basic tutorial on how to get the skeleton into and out of Blender for folks who want to preview how meshes change with animation, and for those need to modify the skeleton (adding, moving, deleting bones) or weight paint.  This tutorial assumes you have properly [setup the toolset](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial#basic-setup).
+Here is a basic tutorial on how to get the skeleton into and out of Blender for folks who want to preview how meshes change with animation, and for those need to modify the skeleton (adding, moving, deleting bones) or weight paint.  This tutorial assumes you have properly [setup the toolset](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial#basic-setup).  I also briefly discuss locators (used for weapons, hats, and other models that attach to the character model) at the bottom.
 
 ## Skeletal rigging and weight painting
 
@@ -76,3 +76,27 @@ If you need to weight-paint or otherwise actually use the skeleton, import into 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/skeleton_tutorial_img/11.png)
 
 However, there is no way to get the skeleton on the right out of Blender because Blender irreversibly modifies the skeleton upon glTF import.
+
+## About Locators
+
+Models can be "attached" to other models (e.g. weapons, hats and ride-alongs).  These are attached to character models at skeletal nodes known as *locators.*
+
+For example Ash's badge is not part of his model (C_CHR012.pkg).  It is a separate .pkg entirely.
+
+It attaches to his model at a node called "Badge Point" - this is known as a locator.
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/skeleton_tutorial_img/12.png)
+
+You can see the connector here in chr012.inf:
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/skeleton_tutorial_img/13.png)
+
+Specific nodes are defined as locators for the models in the metadata.json:
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/skeleton_tutorial_img/14.png)
+
+And, you can see, when I delete the locator (by deleting the highlighted line from the metadata), the badge is gone.
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/skeleton_tutorial_img/15.png)
+
+To be clear, I have not deleted the node.  I simply told the compiler not to use it as a locator. 

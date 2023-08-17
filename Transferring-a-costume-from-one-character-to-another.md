@@ -109,7 +109,53 @@ Now I will move the vertices from mesh 8 (body, including neck) so that they are
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_tutorial_img/03_04.png)
 
-Make sure the vertex weights at the edge of mesh 8 are identical to the weights at the edge of mesh 3.  DO NOT SKIP THIS STEP!!!  (Again, I go through this step-by-step in my Shizuna bikini tutorial.)
+We will now duplicate the vertex weights from the donor head mesh (3) to the recipient neck mesh (8).  If the vertices at head and the neck have differing weights, then they will move separately when the model is animated (since the weights tell the GPU how much to move each vertex when the skeleton is posed).  Thus, the head and neck will come apart, which we definitely do not want.
+
+There is more than one way to do this - this is the fastest way I have found.  I am going to make all the changes to the neck, since that is the donor.  I will not be changing the head.
+
+We need the head to be temporarily part of the neck / body mesh.  Duplicate the head (Object Mode -> Object Menu -> Duplicate Objects, or Shift-D).  It will be moveable when you duplicate, move it upward a little to keep it away from the neck and then left-click to apply.  Hide the original head.
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_tutorial_img/03_05.png)
+
+Click on the head (in the layout, not in the outliner), then ctrl-click on the neck.  The head should be outlined in red, the neck in orange.  Join the meshes.  (Object Mode -> Object Menu -> Join, or Ctrl-J).  Be sure you joined the head to the neck, and *not* the neck to the head!  (Order matters!)  In the outliner, only the name of the neck/body mesh should remain, *not* the name of the duplicated head.
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_tutorial_img/03_06.png)
+
+Go into Edit mode, then vertex select mode.  Here I selected a vertex, and I can see the vertex weights are Head 0.180003 and ago 0.819997.  That means this vertex will move 18% from the influence of the Head bone, and 82% from the influence of the ago bone.
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_tutorial_img/03_07.png)
+
+Ctrl-click on the vertex that it *should* match on the head.  Notice that this vertex has 0.183246 on head and 0.816754 on ago.  Very close, but different enough that the head will disconnect from the neck in animation!  Press the Copy button, right below the weight values (next to Normalize).  When you Ctrl-click on vertices, it selects multiple vertices.  When you press copy, the weights of the most recent vertex are copied to all the others selected.  Note that this does not work when the two objects are separate meshes for some reason, even if they are being edited together.  You have to duplicate the head!)
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_tutorial_img/03_08.png)
+
+Sometimes when you select a vertex, you'll notice that not all the edges running to that vertex light up (see the red arrow pointing at the edge that is not lit up).  That means there are two or more vertices in the same location.
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_tutorial_img/03_09.png)
+
+Go into X-Ray mode (Alt Z), and use Circle Select (Press C) to select all the vertices at the same time.  (Notice in the picture below, now that edge on the right is lit up.)  Ctrl-click on the upper vertex, and copy the weights.
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_tutorial_img/03_10.png)
+
+Sometimes you might notice that there is a missing group, such as on this vertex that is 100% Head while the upper vertex is a mix of Head and ago.  Select the lower vertex that you want to add a group to, select ago from the group list on the right, and press Assign.  Now you can copy the weights correctly!
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_tutorial_img/03_11.png)
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_tutorial_img/03_12.png)
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_tutorial_img/03_13.png)
+
+Other times you might find a group that should not be there.  In this case, select the lower vertex, and press the X next to the weight group you want to get rid of.  Again, you should now be able to copy the weights correctly.
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_tutorial_img/03_14.png)
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_tutorial_img/03_15.png)
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_tutorial_img/03_16.png)
+
+Finally, when you are done, delete the duplicate head.  You don't want that in the final model.
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_tutorial_img/03_17.png)
 
 ## Copying materials from the donor model (textures and shaders)
 

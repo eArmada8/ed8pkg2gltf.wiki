@@ -7,6 +7,6 @@
 - [Modifying materials (textures and shaders)](https://github.com/eArmada8/ed8pkg2gltf/wiki/Modifying-materials-(textures-and-shaders))
   - How to change the shader parameters (shininess, lighting, etc etc) or swap them out entirely.
 - [Transferring a costume from one character to another](https://github.com/eArmada8/ed8pkg2gltf/wiki/Transferring-a-costume-from-one-character-to-another)
-  - How to transfer assets from one model to another using the modding toolset.  Note that this involves weight transfer.  Also, this tutorial involves a swimsuit - it is probably safe but open at work at your own discretion.
+  - How to transfer assets from one model to another using the modding toolset.  Note that this involves weight transfer.  Also, this tutorial involves a swimsuit - it is probably safe but open at work at your own discretion.  I also teach how to make a custom DLC package.
 - [Link to Toolset README](https://github.com/eArmada8/ed8pkg2gltf/blob/main/README.md)
   - Basic documentation that comes with the toolset, including details like command line options.

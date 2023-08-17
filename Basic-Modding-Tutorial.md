@@ -12,7 +12,7 @@ Here is a basic modding tutorial for folks who want to get started modding chara
 4. Install the plugin (Blender -> Edit menu at top -> Preferences -> Add-ons -> Install)
 5. Download the [ED8 Model Toolset](https://github.com/eArmada8/ed8pkg2gltf/releases)
 6. Run the included "install_python_modules.bat" batch file, which will install all necessary python libraries to use the toolset.
-7. Download a copy of the (compiler)[https://github.com/Trails-Research-Group/Doc/releases/download/v0.0/WorkFolder.zip] from the Trails Research Group.  Hereafter this will be referred to as WorkFolder.zip.
+7. Download a copy of the [compiler](https://github.com/Trails-Research-Group/Doc/releases/download/v0.0/WorkFolder.zip) from the Trails Research Group.  Hereafter this will be referred to as WorkFolder.zip.
 8. Install [the Windows SDK](https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/).
 9. Obtain a copy of the [tbled editor](https://git.sr.ht/~quf/tocs/tree/trunk/tbled/README.md) by Lukas Himbert, which we will use to read the t_name table.
 

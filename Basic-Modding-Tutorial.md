@@ -9,7 +9,7 @@ Here is a basic modding tutorial for folks who want to get started modding chara
 1. Install Python 3, if you don't have it already.  (Microsoft store, I'm using python 3.9 but any version newer should work.)
 2. Install Blender (free!) in Steam.  Optional: change to 3.33 LTS (right click Blender in steam, select Properties -> Betas -> 3.33 stable LTS).
 3. Download DarkStarSword's plugin [here](https://github.com/DarkStarSword/3d-fixes/raw/master/blender_3dmigoto.py) (Right Click, Save As)
-4. Install the plugin (Blender -> Edit menu at top -> Preferences -> Add-ons -> Install)
+4. [Install the plugin](https://www.youtube.com/watch?v=z2nvJzkwHHQ&t=360s) (Blender -> Edit menu at top -> Preferences -> Add-ons -> Install, click the link for video.)
 5. Download the [ED8 Model Toolset](https://github.com/eArmada8/ed8pkg2gltf/releases)
 6. Run the included "install_python_modules.bat" batch file, which will install all necessary python libraries to use the toolset.
 7. Download a copy of the [compiler](https://github.com/Trails-Research-Group/Doc/releases/download/v0.0/WorkFolder.zip) from the Trails Research Group.  Hereafter this will be referred to as WorkFolder.zip.

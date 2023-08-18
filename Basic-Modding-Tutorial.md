@@ -93,9 +93,9 @@ This time I want to remove part of Emma's belts.  This will not be as easy as re
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/basic_tutorial_img/04_01.png)
 
-1. The belt is part of polySurface4962_06.vb.  Select polySurface4962_06.vb, go into Edit Mode, select the parts of the belt you want to delete in Blender, and delete.  (Again, this is not a Blender tutorial, although the basic steps are below.  Please watch the video linked above or reference any Blender tutorial you like.)
+1. The belt is part of polySurface4962_06.vb.  Select polySurface4962_06.vb, go into Edit Mode, [select the parts of the belt you want to delete](https://www.youtube.com/watch?v=g9ocIJwPJeg) in Blender, and delete.  (Again, this is not a Blender tutorial, although the basic steps are below.  Please watch the video linked above or reference any Blender tutorial you like.)
 
-> *Step by step:*
+> *Step by step:* (Video tutorial [here](https://www.youtube.com/watch?v=g9ocIJwPJeg))
 
 > A. In the [*Topbar*](https://docs.blender.org/manual/en/latest/interface/window_system/topbar.html), go into the Layout workspace (tabs at top -> Layout), if you are not already there.  Make sure you are in the [3D Viewport](https://docs.blender.org/manual/en/latest/editors/3dview/introduction.html) (Shift-F5).  In the upper left you can see the current mode, which is likely Object Mode.  If you are not in Object Mode, [switch into Object Mode](https://docs.blender.org/manual/en/latest/editors/3dview/modes.html) (from the drop down, or Ctrl-Tab)
 

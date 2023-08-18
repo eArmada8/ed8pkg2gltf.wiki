@@ -2,7 +2,7 @@
 
 Here is a basic modding tutorial for folks who want to get started modding characters in Trails of Cold Steel 3, 4 and 5 (Reverie).  While I have written the toolset to accomodate very complex modding, understanding what is going on under the hood is not necessary for most simple mods.  Here we will do a basic mesh delete, mesh modification (partial delete in this case) and texture replacement.  This tutorial does not have any major spoilers, and is basically safe for someone who has played at least part of Cold Steel III.
 
-**Note that this is *not* a tutorial on how to use tools like Blender or Paint.NET.**  I will not be teaching basic universal skills - please refer to other tutorials like YouTube etc.  I particularly recommend watching ["3DMigoto Costume Mod Tutorial for Fairy Tail (PC)"](https://www.youtube.com/watch?v=z2nvJzkwHHQ) by Ikaros; while it was made for 3DMigoto, I learned 90% of what I know from that video alone.
+**Note that this is *not* a tutorial on how to use tools like Blender or Paint.NET.**  I will not be teaching basic universal skills - please refer to other tutorials such as those YouTube etc.  I particularly recommend watching ["3DMigoto Costume Mod Tutorial for Fairy Tail (PC)"](https://www.youtube.com/watch?v=z2nvJzkwHHQ) by Ikaros; while it was made for 3DMigoto, I learned 90% of what I know from that video alone.  I will put some basic steps so that you can still follow along, even if you have no Blender skills, but this tutorial will be much easier with some basic skills.
 
 ## Basic Setup
 
@@ -71,7 +71,7 @@ First, we will do a very simple mod - removing an entire submesh.  ***Blender is
 
 1. Load Emma's meshes into Blender.  (File menu -> Import -> 3DMigoto raw buffers (.vb + .ib))  The meshes are in {Work Folder}/meshes/.
 
-2. Notice that there seems to be two overlapping Emmas.  That is because polySurface4962_01.vb is her shadow mesh (the mesh used to render a shadow).  Hide or delete that mesh from Blender (deleting in Blender will not delete it from the model.)
+2. Notice that there seems to be two overlapping Emmas.  That is because polySurface4962_01.vb is her shadow mesh (the mesh used to render a shadow).  Hide (press H) or delete (press X) that mesh from Blender (deleting in Blender will not delete it from the model.)
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/basic_tutorial_img/03_01.png)
 
@@ -93,7 +93,25 @@ This time I want to remove part of Emma's belts.  This will not be as easy as re
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/basic_tutorial_img/04_01.png)
 
-1. The belt is part of polySurface4962_06.vb.  Select polySurface4962_06.vb, go into Edit Mode, select the parts of the belt you want to delete in Blender, and delete.  (Again, this is not a Blender tutorial.  Please watch the video linked above or reference any Blender tutorial you like.)
+1. The belt is part of polySurface4962_06.vb.  Select polySurface4962_06.vb, go into Edit Mode, select the parts of the belt you want to delete in Blender, and delete.  (Again, this is not a Blender tutorial, although the basic steps are below.  Please watch the video linked above or reference any Blender tutorial you like.)
+
+> *Step by step:*
+
+> A. In the [*Topbar*](https://docs.blender.org/manual/en/latest/interface/window_system/topbar.html), go into the Layout workspace (tabs at top -> Layout), if you are not already there.  Make sure you are in the [3D Viewport](https://docs.blender.org/manual/en/latest/editors/3dview/introduction.html) (Shift-F5).  In the upper left you can see the current mode, which is likely Object Mode.  If you are not in Object Mode, [switch into Object Mode](https://docs.blender.org/manual/en/latest/editors/3dview/modes.html) (from the drop down, or Ctrl-Tab)
+
+> B. In the [*Outliner*](https://docs.blender.org/manual/en/latest/editors/outliner/introduction.html), aka the box in the upper right with all the meshes and other objects, hide all the meshes except Emma's dress (polySurface4962_06.vb).  Select each one and press H (or click the eye icon on the right).  Select polySurface4962_06.vb.  Emma's dress should now be selected.  Change Object Mode to Edit Mode with the upper left dropdown in the viewport.
+
+> C. Three icons will appear directly to the right of Edit Mode, which are Vertex Select, Edge Select and Face Select modes.  Switch to Face Select mode.
+
+> D. Unselect everything (Select menu -> None, or Alt-A.)
+
+> E. With your cursor in the viewport (middle of the screen), hold down mouse wheel click (MWC) and move your mouse to pan and tilt the camera around the model.  Hold down Shift-MWC and move your mouse to move shift the camera position (*i.e.* to strafe across the screen).
+
+> F. Switch to Circle select (Select menu -> Circle Select, or press C).  Mouse wheel scroll (MWS) to adjust the size of your "brush" for selecting polygons.  Hold down the left mouse button (LMB) to select polygons.  Hold down MWC to unselect polygons.  Click the right mouse button (RMB) to leave circle select mode.  You will need to do this to pan the camera.
+
+> G. Repeatedly do this until you have selected the polygons you plan to delete.  Press C, MWS to adjust size, LMB to select some polygons, MWC to unselect ones you accidentally set, RMB to go back to camera mode, MWC/Shift-MWC to adjust the camera, press C again to select or unselect some more...
+
+> H. When you are done, delete those faces.  (Mesh menu -> Delete -> Faces, or RMC in the viewport {when *not* in circle select} and select "Delete Faces")
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/basic_tutorial_img/04_02.png)
 

@@ -22,7 +22,7 @@ First, let's get ourselves a model!  I want to mod Emma's default CS4/Reverie co
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/basic_tutorial_img/01_01.png)
 
-1. Open tbled, and select your game (Schema Menu -> Use builtin schemas for ______).  Open {Cold Steel Game Folder}/data/text/dat_en/t_name.tbl.  Find your model.  Here I can see I want "Emma: Hair Accessory" which is C_CHR005_C10.pkg.  (How do I know I do not want "Emma: No Hat" instead?  Experimenting.)
+1. Open tbled, and select your game (Schema Menu -> Use builtin schemas for ______).  Open {Cold Steel Game Folder}/data/text/dat_en/t_name.tbl.  Find your model.  Here I can see I want "Emma: Hair Accessory" which is C_CHR005_C10.pkg.  (How do I know I do not want "Emma: No Hat" instead?  Experimenting.)  ***WARNING:** t_name.tbl has major spoilers for each game - do not carelessly browse this file if you care about spoilers!*
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/basic_tutorial_img/01_02.png)
 

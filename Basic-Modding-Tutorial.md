@@ -38,11 +38,11 @@ First, let's get ourselves a model!  I want to mod Emma's default CS4/Reverie co
 
 *NOTE: Instead I actually recommend running ed8pkg2gltf.py from the command line.*  Press Win-R, type "cmd" and [change directories](https://www.howtogeek.com/659411/how-to-change-directories-in-command-prompt-on-windows-10/) to your work folder, then type:
 ```python ed8pkg2gltf.py```
-Python will not report any errors if the build script crashes when you double-click the script, and no one will be able to help you.  Run from the command line for helpful error messages.
+Python will not report any errors if the script crashes when you double-click the script, and no one will be able to help you.  Run from the command line for helpful error messages.
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/basic_tutorial_img/01_06.png)
 
-4. You can safely delete chr005_c10.bin and chr005_c10.gltf (unless you have other reasons to use them.  We will not be using the glTF model in this tutorial.
+4. You can safely delete chr005_c10.bin and chr005_c10.gltf (unless you have other reasons to use them).  We will not be using the glTF model in this tutorial.
 
 Inside the work folder, you will see 1. assetconv_temp, which has textures, 2. C_CHR005_C10, which has the asset xml and true shaders, 3. meshes, which has the meshes and metadata.json, which has the skeleton and materials and all other metadata required to compile the model files into a working PKG.
 

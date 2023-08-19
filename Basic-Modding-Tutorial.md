@@ -135,9 +135,27 @@ This time I will change the color of Emma's coat (which we determined from the l
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/basic_tutorial_img/05_02.png)
 
-3. Open "assetconv_temp/dds_dae/D3D11/chr005_02_conv.dds" and make your changes.  (Again, this is not a Paint.NET tutorial, but for reference, I used the "Recolor tool" to achieve this.)
+3. Open "assetconv_temp/dds_dae/D3D11/chr005_02_conv.dds" and make your changes.  (Again, this is not a Paint.NET tutorial, but the basic steps are below.)
+
+> Step by step:
+
+> A. Open assetconv_temp\dds_dae\D3D11\chr005_02_conv.dds in [Paint.NET](https://www.getpaint.net/).
+
+> B. The texture is on a single layer, duplicate that layer (Ctrl-Shift-D).  You will now have two identical images on top of each other.  Select the upper layer, by clicking on it in the Layers window.  If you do not see the Layers window, press F7.  If you still cannot see it, press Ctrl-Shift-F7 to reset it to its default position in the lower right. ([Video tutorial on using layers here](https://www.youtube.com/watch?v=ttaCIhpDKR0).)
+
+> C. Select the purple parts of the image.  Press S to go into select mode, and to cycle between the four select modes (Rectangle select, lasso select, ellipse select and magic wand.  Select part of the area that you want to start.  Hold down the Ctrl key while selecting to *add* to your current selection, and the Alt key to *subtract* from your current selection.
+
+> D. Edit -> Invert selection (Ctrl-I), so that it is now selecting all the parts you do *not* want to change.  Edit -> Erase selection (Press Del), so that all those parts are gone.  Your image will not change, because those parts are still present on the lower layer!  (You can see this in the layers window.)
+
+> E. Optional: I have more success doing recolor if I remove the existing color first.  Adjustments menu -> Black and White (Ctrl-Shift-G).  *Even more optional but recommended:* Duplicate this black and white layer a few times.  You can try making a bunch of different colors, and then just drag the layers up and down and you will have variations to enjoy with minimal effort!
+
+> F. Switch to the Recolor Tool (Press R).  Increase the brush size to something large, like 500.  Increase the Tolerance to 100% (since we have already removed the areas we do not want recolored).  In the Colors tool, select a new color.  Drag-Click on the texture, and color the texture.  (*Note:* Where you start will determine the color shift.  So if your cursor is over a light area when you start, the entire recolor will be darker, and vice versa.)  ([Video tutorial on Recolor](https://www.youtube.com/watch?v=jp-QoU45z3A) - This is worth a watch, it shows how to *properly* recolor and makes some of my steps above moot.  But I like my method.)
+
+> Optional: Save as a pdn file before saving as a dds file.  When you save as a dds file, it will need to flatten all your layers back into a single layer.  If you have a pdn file, all the layers will be preserved, allowing you to keep making changes and variant textures.
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/basic_tutorial_img/05_03.png)
+
+*Notice that there are some things on this map that I did recolor, that you would think I should not have, such as the leaf.  It is because this mesh (chr005_body_setup5_05.vb) does not use that portion of the texture, so I did not bother to fix it.  That part of her costume will use the original chr005_02_conv.dds*
 
 4. Save the file in .dds format ***as a new file***.  I called mine EmmaTealCoat.dds, and put it in assetconv_temp/dds_dae/D3D11/ with the other textures.  Be sure to save in BC7 UNORM (Linear) format.  (Be sure to save as a new file!  If you overwrite the original instead, your changes will not show up in game because the game engine will load the texture from assets.pka instead.)
 

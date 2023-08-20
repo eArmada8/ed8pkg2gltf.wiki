@@ -96,3 +96,138 @@ In this case, I copied the material directly from within the model, so the shade
 This time, after I [compile the model](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial#re-compiling-the-model), the transparency is working!
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/material_img/08.png)
+
+## UV maps and partial texture transplant
+
+For a slightly more complex tutorial on texture manipulation than the basic tutorial, I am going to remove Emma's tights.  This is a texture *transplant* tutorial, where I will move a portion of one texture to another texture, which will necessitate understanding texture coordinates (UV maps).  (I suppose this will be slightly NSFW, discretion advised.  Nothing naughty in-game will be seen though!  Understand that even Falcom's 3D modelers have to do this stuff to make proper models.)
+
+You should be comfortable with all the steps of the basic tutorial before attempting this tutorial.
+
+1. I will again be working with Emma's CS4/Reverie default that I used in the basic tutorial (C_CHR005.pkg).  I will need a texture without tights, so I will borrow that from Sharon (C_CHR025.pkg) as the UV map is compatible.  Decompile both models.
+
+2. First, understand that Blender does not support BC7 textures, which CS3+ games use.  So let's convert the textures we need to PNG.  You certainly can just convert *all* the textures to PNG (I do that, using [Texconv](https://github.com/Microsoft/DirectXTex/wiki/Texconv)), but we will just convert what we need in this tutorial.  Emma's tights (legs) are part of polySurface4962_04.vb.  Looking at meshes/polySurface4962_04.material, we see her tights are assigned to "chr001_munamoto" in metadata.json.  In metadata.json, we can see we need to edit "assetconv_temp/dds_dae/D3D11/chr005_03_conv.dds" so open that file in Paint.NET, then save it as a PNG.
+
+3. In Blender, import polySurface4962_04.vb from Emma.  In the Topbar, go to the Shading workspace.  Notice that unlike the Layout workspace, this workspace has by default 6 editors: File Browser and Image Editor on the Left, 3D Viewport and Shader Editor in the center, and Outliner and Properties on the right.
+
+4. In the [Shader Editor](https://docs.blender.org/manual/en/latest/editors/shader_editor.html) (center bottom), you will see an empty material node tree.  In the Header of the editor (the top bar), press New to place down a new material (Principled BDSF will show up).  Find your chr005_03_conv.*png* in Windows File Explorer and drag it onto the node tree space, to the *left* of the material.  Connect the two by drag-clicking from the yellow dot in the upper right corner of the png (Color node) to the yellow dot on the upper left corner of the material (Base color node).  Your workspace should now look like this:
+
+*When you do this tutorial, you probably won't see the skirt covering the underwear, but for the purposes of the tutorial I've kept it covered.*
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/material_img/01_01.png)
+
+### Texture coordinate wrapping, mirroring, and other nonsense
+
+Now is actually a good time to talk about coordinate wrapping, mirroring, and other nonsense.  To make the life easier of 3D Modelers, texture coordinates can be off the texture, and the texture will repeat over and over again so that the coordinates will once again fall on the map.  This is advantageous so that, for example, the texture of the right hand and the left hand can be the same, and the texture map can be separate for each (instead of the two being right on top of each other.  For example, here is the map for Emma's skirt, which is polySurface4962_07.vb:
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/material_img/01_02.png)
+
+You can see that the texture coordinates on the left are meant to be projected onto a mirror image of the texture on the right.  And looking at "new_uwagi_collada" which is mapped to polySurface4962_07.vb, we can see the texture does indeed dictate mirroring on the X-direction and Y-direction. (S/T/R is X/Y/Z)
+
+```
+                "DiffuseMapSamplerSampler": {
+                    "m_minFilter": "LINEAR_MIPMAP_LINEAR",
+                    "m_magFilter": "LINEAR",
+                    "m_wrapS": "MIRROR",
+                    "m_wrapT": "MIRROR",
+                    "m_wrapR": "REPEAT",
+                    "m_lodBias": 0.0,
+                    "m_maxAnisotropy": 0.0,
+                    "m_borderColor": 0,
+                    "m_baseLevel": 0,
+                    "m_maxLevel": 1024,
+                    "m_flags": 0,
+                    "mu_memberLoc": 94205,
+                    "mu_memberClass": "PSamplerState",
+                    "mu_gltfSamplerIndex": 140
+                },
+```
+
+*Interestingly, the normal map is MIRROR/REPEAT/REPEAT instead of MIRROR/MIRROR/REPEAT.  Luckily, if you look at the actual texture coordinates, all the Y coordinates are between 0 and 1 (the bottom and the top of the texture), so it does not matter if Y is MIRROR or REPEAT.  And this is not a 3D texture, so Z (m_wrapR) does not mean anything.*
+
+This means that the game will repeat the textures over and over like this when mapping the coordinates:
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/material_img/01_03.png)
+
+When you first apply the texture in Blender, however, it looks like this:
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/material_img/01_04.png)
+
+That is because Blender wraps (repeats) by default, instead of mirror (ping-pong).  It is repeating the textures like this instead:
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/material_img/01_05.png)
+
+If you really wanted to see what the texture should look like in Blender, you will need to recreate this node tree:
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/material_img/01_06.png)
+
+And since the normal map is MIRROR/REPEAT/REPEAT, this is the correct node tree for the normal map:
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/material_img/01_07.png)
+
+*Note: You do *not* need to re-create these node trees, unless for some reason you need to see the results in Blender.  I have only put them together for illustration purposes.*
+
+### Obtaining a UV map for evaluating textures
+
+In this tutorial, I will *not* be changing the UV map; instead I will be changing the texture.  You certainly could change the map instead, and I will show the basic steps below.  For now, we will get the UV map so we can manipulate the texture in Paint.NET.
+
+1. Now that you have applied chr005_03_conv.png to polySurface4962_04.vb, make sure polySurface4962_04.vb is selected, and go to the UV Editing workspace on the Topbar.  Note that two large editors predominate this workspace, [UV Editor](https://docs.blender.org/manual/en/latest/editors/uv/index.html) on the left and 3D Viewport in the middle.  Outliner and Properties continues to be on the right.
+
+2. In the 3D Viewport (center right), be sure that polySurface4962_04.vb is the active mesh, and the viewport is in Edit Mode.  Everything should be selected (in bright orange); if this is not the case, Select Menu -> All (Press A) in the 3D Viewport.  Only vertices selected on the right will show up in the UV editor on the left.
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/material_img/01_08.png)
+
+3. This time we are lucky, the UV map is entirely within the texture, no need to worry about wrapping or mirroring.  Select the entire map, Select Menu -> All (Press A) in the UV Editor.  Export the map, UV Menu -> Export UV Layout.  Save the PNG file.
+
+***Note:*** Often the map will not actually be on the texture, and will rely on texture mirroring / wrapping.  For instance, this is a very common scenario in the Cold Steel games:
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/material_img/01_09.png)
+
+In order to export and preview this UV, you will need to bring it down to exactly where it would be if it were not wrapped/mirrored.  In the [Sidebar](https://docs.blender.org/manual/en/latest/editors/uv/sidebar.html), open the Image tab, and click on Y.  Here it is 2.40171, so subtract 2 and make it 0.40171.  If it is negative, then remove the whole number component, then *add to 1*.  For example, if it is -2.59829, then remove the whole number component (the 2, resulting in -0.59829), then add to 1 (1 + -0.59829 = 0.40171).
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/material_img/01_10.png)
+
+### Transplanting the texture
+
+1. Open chr005_03_conv.png (or chr005_03_conv.dds) in Paint.NET.  Drag your new UV map (polySurface4962_04.vb.png) that you exported in the step above onto your texture.  It will ask if you want to open the image or to Add Layer, select Add Layer.  You will now have the UV map on top of the texture as a separate layer, and you can hide the layer or reduce the opacity if you like to see the layer below better.  We want to replace the area in the red circle.
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/material_img/01_11.png)
+
+2. Open (as a separate image) our donor texture, which is chr025_03_conv.dds from C_CHR025.pkg.  The same area is pointed to by the red arrow.  Notice that it's in a different place, is a different size, and is a different orientation.  We will need to move it over.
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/material_img/01_12.png)
+
+3. First rotate the image 90 degrees, Image Menu -> Rotate 90° Clockwise (Ctrl-H).  Then select the leg texture using the select tool (Press S), and copy it, Edit Menu -> Copy (Ctrl+C).  Be sure to grab the skin above the underwear as well, Emma's UV map requires that section.
+
+4. In the Emma texture we are working on, paste the leg texture *as a new layer*, Edit -> Paste into New Layer (Ctrl+Shift+V).  Notice that this layer is at the top, above even the UV map.  Drag the layer in the Layers Window so that it is between the UV map and the base texture.
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/material_img/01_13.png)
+
+5. Using the Move Selected Pixels tool (Press M), drag the new texture so that it is under the UV map exactly where it needs to be.  It should look like this:
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/material_img/01_14.png)
+
+*Note we are lucky here, it fits pretty much exactly.  Sometimes we need to elongate the legs, etc.  But always verify that everything is where it needs to be, especially the knees!*
+
+You will notice in the screenshot above that there is a lot of Sharon's map overlapping Emma's map, as my cut and paste is quite crude.  This does not matter, because none of those areas are used by this mesh, as you can tell because none of the UV is touching those areas.  We will only use this edited texture for this specific mesh, so we do not need to be precise.  All the remaining meshes will use the stock chr005_03_conv.dds instead.
+
+6. Hide the UV map and save the texture as a new texture in dds format, BC7 UNORM (Linear), in the model texture folder (assetconv_temp/dds_dae/D3D11).  See the [basic tutorial](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial#basic-texture-replacement) for a screenshot of the exact settings.  I am naming the file "EmmaNoTights.dds".
+
+7. Edit metadata.json, specifically the "chr001_munamoto" material which belongs to polySurface4962_04.vb, setting "DiffuseMapSampler" to "assetconv_temp/dds_dae/D3D11/EmmaNoTights.dds".
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/material_img/01_15.png)
+
+*Note: Depending on your material, you may also need to edit the normal map to match.  In this case, the normal map matches, so we don't need to do that.*
+
+8. [Compile and test your model](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial#re-compiling-the-model). Congratulations on your mod, you have made it to the end of this tutorial!
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/material_img/01_16.png)
+
+*Note: You may wonder if you need to bother with the underwear etc.  It is generally a good practice to do so, in case the odd camera angle shows your work.  However, getting it very precise laterally is more important, or strange things like black streaks might run down the legs from the underwear texture, etc.
+
+### Manipulating the UV map itself
+
+Above, I chose to paste Sharon's leg texture directly into Emma's texture map, exactly where the prior map was.  I could also have chosen to use Sharon's texture directly, and moved the texture coordinates instead.  I chose not to do this, since there are other parts of the map that polySurface4962_04.vb was using, such as the hands.  But if you want to edit the UV map, it is very straightforward to do so.
+
+All the same things you learned in the basic tutorial for manipulating the 3D Viewport and selecting, you do here in the *2D Viewport*.  Use the circle select, grab the vertices you want to transform, and transform them (transport, rotate, scale) using the tools.  Do not forget to go back into Object mode in the Layout workspace when you are done, and export the mesh.
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/material_img/01_17.png)

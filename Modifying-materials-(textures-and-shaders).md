@@ -1,6 +1,6 @@
 # Modifying materials (textures and shaders)
 
-This is a deep dive on materials and how to change shaders.  If you just want to change a texture, please refer to the [basic modding tutorial](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial#basic-texture-replacement).
+This is a deep dive on materials and how to change shaders.  If you just want to change a texture, please refer to the [basic modding tutorial](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial#basic-texture-replacement).  The second half of this tutorial on obtaining UV (texture coordinate) maps is [here](#uv-maps-and-partial-texture-transplant).
 
 ## Understanding materials
 
@@ -51,7 +51,7 @@ To change the tuneable parameters, simply modify the numbers.  Send "BloomIntens
 
 To change the texture sampler definitions, you can edit the values.  Valid values for m_minFilter and m_magFilter include 'NEAREST', 'LINEAR', 'NEAREST_MIPMAP_NEAREST', 'LINEAR_MIPMAP_NEAREST', 'NEAREST_MIPMAP_LINEAR', and 'LINEAR_MIPMAP_LINEAR'.  Valid values for m_wrapS, m_wrapT and m_wrapR include 'CLAMP', 'REPEAT', 'CLAMP_TO_EDGE', 'CLAMP_TO_BORDER', and 'MIRROR'.  Again, you cannot add or remove sampler definitions without changing the material.
 
-You cannot change the shaders or the shader switches without changing the material.
+You cannot change the shaders or the shader switches without changing the material.  Changing the shaders themselves *is* changing the materials, see the next section on how to do this.  (Changing the .fx file without changing the parameter list [will lead to crashes](https://github.com/Trails-Research-Group/Doc/wiki/How-to:-Import-custom-models-to-Cold-Steel-IV#updating-shader-paths).)  Changing the shader switches will have no effect at all; those switches will be compiled into dummy .fx.phyre files that are discarded.
 
 ## Changing the material
 
@@ -87,7 +87,7 @@ Again, the samplers present must be the same, but the values can be different.  
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/material_img/06.png)
 
-The switches must match.  We are using #CB108... and #FAF36... and they expect "ALPHA_TESTING_ENABLED" to be set to "1".
+*Optional:* The switches should match.  We are using #CB108... and #FAF36... and so "ALPHA_TESTING_ENABLED" will be set to "1".  (Again, these switches have no actual effect, so you can skip updating them.  But I tend to update them anyway.  If I were to reuse this entire block later, I will have an accurate list of switches.)
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/material_img/07.png)
 

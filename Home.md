@@ -9,7 +9,7 @@ Please also visit the [Trails Research Group](https://github.com/Trails-Research
 - [Manipulating the skeleton](https://github.com/eArmada8/ed8pkg2gltf/wiki/Manipulating-the-skeleton)
   - How to rig the skeleton for weight painting, and also how to add / modify / remove bones.  Also a brief tutorial on manipulating locator nodes.  Most modders should *ignore* this, but the tools exist for modders that need these features.
 - [Modifying materials (textures and shaders)](https://github.com/eArmada8/ed8pkg2gltf/wiki/Modifying-materials-(textures-and-shaders))
-  - How to change the shader parameters (shininess, lighting, etc etc) or swap them out entirely.
+  - How to change the shader parameters (shininess, lighting, etc etc) or swap them out entirely.  There is also an in-depth tutorial on using UV maps to guide your texture edits here.
 - [Transferring a costume from one character to another](https://github.com/eArmada8/ed8pkg2gltf/wiki/Transferring-a-costume-from-one-character-to-another)
   - How to transfer assets from one model to another using the modding toolset.  Note that this involves weight transfer.  Also, this tutorial involves a swimsuit - it is probably safe but open at work at your own discretion.  I also teach how to make a custom DLC package.
 - [Link to Toolset README](https://github.com/eArmada8/ed8pkg2gltf/blob/main/README.md)

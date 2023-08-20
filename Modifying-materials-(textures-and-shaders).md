@@ -49,7 +49,7 @@ To change textures, see [the basic modding tutorial](https://github.com/eArmada8
 
 To change the tuneable parameters, simply modify the numbers.  Send "BloomIntensity" into the stratosphere if you like.  We do not know what the valid ranges are for each parameter.  Experiment, or look at other models / materials.  Again, you cannot add or remove parameters without changing the material.
 
-To change the texture sampler definitions, you can edit the values.  Valid values for m_minFilter and m_magFilter include 'NEAREST', 'LINEAR', 'NEAREST_MIPMAP_NEAREST', 'LINEAR_MIPMAP_NEAREST', 'NEAREST_MIPMAP_LINEAR', and 'LINEAR_MIPMAP_LINEAR'.  Valid values for m_wrapS, m_wrapT and m_wrapR include 'CLAMP', 'REPEAT', 'CLAMP_TO_EDGE', 'CLAMP_TO_BORDER', and 'MIRROR'.  Again, you cannot add or remove sampler definitions without changing the material.
+To change the texture sampler definitions, you can edit the values.  Valid values for m_minFilter and m_magFilter include 'NEAREST', 'LINEAR', 'NEAREST_MIPMAP_NEAREST', 'LINEAR_MIPMAP_NEAREST', 'NEAREST_MIPMAP_LINEAR', and 'LINEAR_MIPMAP_LINEAR'.  Valid values for m_wrapS, m_wrapT and m_wrapR include 'CLAMP', 'REPEAT', 'CLAMP_TO_EDGE', 'CLAMP_TO_BORDER', and 'MIRROR'.  Again, you cannot add or remove sampler definitions without changing the material.  [Here is a tutorial on what these values mean](https://webglfundamentals.org/webgl/lessons/webgl-3d-textures.html) - keep in mind the tutorial was written for WebGL, but the fundamentals are the same.  [See here](https://community.khronos.org/t/clamp-clamp-to-edge-and-clamp-to-border/44189) for a discussion on the 3 different CLAMP options.  *Knowing CLAMP is optional, 99% of character models use REPEAT and MIRROR.  Also, as of ModTools v2.2.4, wrap is confirmed working, min/magFilter status is unverified.*
 
 You cannot change the shaders or the shader switches without changing the material.  Changing the shaders themselves *is* changing the materials, see the next section on how to do this.  (Changing the .fx file without changing the parameter list [will lead to crashes](https://github.com/Trails-Research-Group/Doc/wiki/How-to:-Import-custom-models-to-Cold-Steel-IV#updating-shader-paths).)  Changing the shader switches will have no effect at all; those switches will be compiled into dummy .fx.phyre files that are discarded.
 
@@ -121,7 +121,7 @@ Now is actually a good time to talk about coordinate wrapping, mirroring, and ot
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/material_img/01_02.png)
 
-You can see that the texture coordinates on the left are meant to be projected onto a mirror image of the texture on the right.  And looking at "new_uwagi_collada" which is mapped to polySurface4962_07.vb, we can see the texture does indeed dictate mirroring on the X-direction and Y-direction. (S/T/R is X/Y/Z)
+You can see that the texture coordinates on the left are meant to be projected onto a mirror image of the texture on the right.  And looking at "new_uwagi_collada" which is mapped to polySurface4962_07.vb, we can see the texture does indeed dictate mirroring on the X-direction and Y-direction. (S/T/R {and U/V/W} is X/Y/Z)
 
 ```
                 "DiffuseMapSamplerSampler": {
@@ -165,6 +165,8 @@ And since the normal map is MIRROR/REPEAT/REPEAT, this is the correct node tree 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/material_img/01_07.png)
 
 *Note: You do *not* need to re-create these node trees, unless for some reason you need to see the results in Blender.  I have only put them together for illustration purposes.*
+
+[Please try this interactive wrap tool](https://webglfundamentals.org/webgl/webgl-3d-textures-repeat-clamp.html) to see REPEAT, CLAMP_TO_EDGE and MIRROR in action!  This tool is from [here](https://webglfundamentals.org/webgl/lessons/webgl-3d-textures.html).
 
 ### Obtaining a UV map for evaluating textures
 

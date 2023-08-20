@@ -155,7 +155,7 @@ This time I will change the color of Emma's coat (which we determined from the l
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/basic_tutorial_img/05_03.png)
 
-*Notice that there are some things on this map that I did recolor, that you would think I should not have, such as the leaf.  It is because this mesh (chr005_body_setup5_05.vb) does not use that portion of the texture, so I did not bother to fix it.  That part of her costume will use the original chr005_02_conv.dds*
+*Notice that there are some things on this map that I did recolor, that you would think I should not have, such as the leaf.  It is because this mesh (chr005_body_setup5_05.vb) does not use that portion of the texture, so I did not bother to fix it.  That part of her costume will use the original chr005_02_conv.dds.  How can you figure out which parts you need to preserve, and which you can alter with no consequence?  Using the UV map.  [Read this tutorial](https://github.com/eArmada8/ed8pkg2gltf/wiki/Modifying-materials-(textures-and-shaders)#obtaining-a-uv-map-for-evaluating-textures) to see how to obtain the map!*
 
 4. Save the file in .dds format ***as a new file***.  I called mine EmmaTealCoat.dds, and put it in assetconv_temp/dds_dae/D3D11/ with the other textures.  Be sure to save in BC7 UNORM (Linear) format.  (Be sure to save as a new file!  If you overwrite the original instead, your changes will not show up in game because the game engine will load the texture from assets.pka instead.)
 

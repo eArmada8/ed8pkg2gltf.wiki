@@ -50,7 +50,7 @@ You can see that 6 shaders are unavailable in CS3, #5FA9, #8050, #ACB3, #C8CD, #
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/game_transfer_img/01_05.png)
 
-3. We will need to replace these materials, but first we will need to find suitable replacements.  [Download my database of ed8_chr.fx switches here](https://github.com/eArmada8/ed8pkg2gltf/raw/main/doc/game_transfer_img/ed8_chr_switches.db) (also [available in CSV](https://github.com/eArmada8/ed8pkg2gltf/raw/main/doc/game_transfer_img/ed8_chr_switches.csv)  for those who prefer spreadsheets).  To use the database, download [DB Browser for SQLite](https://sqlitebrowser.org/dl/) which is free and available in both install and portable format.
+3. We will need to replace these materials, but first we will need to find suitable replacements.  [Download my database of ed8_chr.fx switches here](https://github.com/eArmada8/ed8pkg2gltf/raw/main/doc/game_transfer_img/ed8_chr_switches.db) (also [available in CSV](https://github.com/eArmada8/ed8pkg2gltf/raw/main/doc/game_transfer_img/ed8_chr_switches.csv)  for those who prefer spreadsheets).  To use the database, download [DB Browser for SQLite](https://sqlitebrowser.org/dl/) which is free and available in both install and portable format.  ([DB for ed8_map.fx here](https://github.com/eArmada8/ed8pkg2gltf/raw/main/doc/game_transfer_img/ed8_map_switches.db) / [CSV here](https://github.com/eArmada8/ed8pkg2gltf/raw/main/doc/game_transfer_img/ed8_map_switches.csv))
 
 4. Open ed8_chr_switches.db with DB Browser (Ctrl-O).  Go to the Browse Data tab.  The shaders should be there, if not, make sure the shaders table is selected in the Table dropdown.
 

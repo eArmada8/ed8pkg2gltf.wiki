@@ -1,6 +1,6 @@
 # Modifying materials (textures and shaders)
 
-This is a deep dive on materials and how to change shaders.  If you just want to change a texture, please refer to the [basic modding tutorial](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial#basic-texture-replacement).  The second half of this tutorial on obtaining UV (texture coordinate) maps is [here](#uv-maps-and-partial-texture-transplant).
+This is a deep dive on materials and how to change shaders.  If you just want to change a texture, please refer to the [basic modding tutorial](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial#basic-texture-replacement).  The second half of this tutorial on obtaining UV (texture coordinate) maps is [here](#uv-maps-and-partial-texture-transplant).  If you are looking for suitable materials, [download my database of ed8_chr.fx switches here](https://github.com/eArmada8/ed8pkg2gltf/raw/main/doc/game_transfer_img/ed8_chr_switches.db) (also [available in CSV](https://github.com/eArmada8/ed8pkg2gltf/raw/main/doc/game_transfer_img/ed8_chr_switches.csv)  for those who prefer spreadsheets).  To use the database, download [DB Browser for SQLite](https://sqlitebrowser.org/dl/) which is free and available in both install and portable format.
 
 ## Understanding materials
 
@@ -67,7 +67,7 @@ Notice however that the transparent part of the skirt is black, instead of trans
 
 We can see why when we look at the material shader.  [Above](#understanding-materials), I had identified Emma's skirt as "new_uwagi_collada" by peeking inside polySurface4962_07.material.  Going into "shaderSwitches" within "new_uwagi_collada" in metadata.json, I can see that "ALPHA_TESTING_ENABLED" is set to "0" instead of "1".  Remember, I cannot change these switches.
 
-Instead, I will replace the entire material.  I will need to find a suitable donor material, either from this model or another model.  Luckily for me, there is a material in Emma's model, "new_zubon_collada", that has identical features enabled, *except* it also has "ALPHA_TESTING_ENABLED".  (Here you can see me comparing "new_uwagi_collada" against "new_zubon_collada" in WinMerge.)
+Instead, I will replace the entire material.  I will need to find a suitable donor material, either from this model or another model.  Luckily for me, there is a material in Emma's model, "new_zubon_collada", that has identical features enabled, *except* it also has "ALPHA_TESTING_ENABLED".  (Here you can see me comparing "new_uwagi_collada" against "new_zubon_collada" in WinMerge.)  *There are links to a material database [at the top of the article](#modifying-materials-textures-and-shaders).*
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/material_img/03.png)
 

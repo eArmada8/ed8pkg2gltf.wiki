@@ -1,6 +1,8 @@
 # Modifying materials (textures and shaders)
 
-This is a deep dive on materials and how to change shaders.  If you just want to change a texture, please refer to the [basic modding tutorial](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial#basic-texture-replacement).  The second half of this tutorial on obtaining UV (texture coordinate) maps is [here](#uv-maps-and-partial-texture-transplant).  If you are looking for suitable materials, [download my database of ed8_chr.fx switches here](https://github.com/eArmada8/ed8pkg2gltf/raw/main/doc/game_transfer_img/ed8_chr_switches.db) (also [available in CSV](https://github.com/eArmada8/ed8pkg2gltf/raw/main/doc/game_transfer_img/ed8_chr_switches.csv)  for those who prefer spreadsheets).  To use the database, download [DB Browser for SQLite](https://sqlitebrowser.org/dl/) which is free and available in both install and portable format.
+This is a deep dive on materials and how to change shaders.  If you just want to change a texture, please refer to the [basic modding tutorial](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial#basic-texture-replacement).  The second half of this tutorial on obtaining UV (texture coordinate) maps is [here](#uv-maps-and-partial-texture-transplant).
+
+If you are looking for suitable materials, [download my database of ed8_chr.fx switches here](https://github.com/eArmada8/ed8pkg2gltf/raw/main/doc/game_transfer_img/ed8_chr_switches.db) (also [available in CSV](https://github.com/eArmada8/ed8pkg2gltf/raw/main/doc/game_transfer_img/ed8_chr_switches.csv)  for those who prefer spreadsheets).  To use the database, download [DB Browser for SQLite](https://sqlitebrowser.org/dl/) which is free and available in both install and portable format.
 
 ## Understanding materials
 

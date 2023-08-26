@@ -1,4 +1,4 @@
-# Transferring a costume from CS3 <-> CS4 <-> Reverie
+# Transferring a costume between CS3 <-> CS4 <-> Reverie
 
 Costume packages (and other models) are not directly transferable between games, as each game has its own unique set of shaders.  The .dds and .dae files are compatible, in general, although .inf may need updating and/or the .dae may need a different skeleton.  (More on that later.)  If you attempt to use a .pkg that is not meant for that game, you may end up with strange coloring, invisible costumes (floating heads), or even game crashes.
 
@@ -49,6 +49,8 @@ You can see that 6 shaders are unavailable in CS3, #5FA9, #8050, #ACB3, #C8CD, #
 2. Decompile the ***patched*** pkg that you made in step 1.  This will contain CS3 shaders, except for #5FA9, #8050, #ACB3, #C8CD, #CC6A and #CEA3 which are still Reverie shaders.  These are being utilized by the materials "ami_m", "new_kinzoku_collada" and "white_m".
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/game_transfer_img/01_05.png)
+
+### Materials Database
 
 3. We will need to replace these materials, but first we will need to find suitable replacements.  [Download my database of ed8_chr.fx switches here](https://github.com/eArmada8/ed8pkg2gltf/raw/main/doc/game_transfer_img/ed8_chr_switches.db) (also [available in CSV](https://github.com/eArmada8/ed8pkg2gltf/raw/main/doc/game_transfer_img/ed8_chr_switches.csv)  for those who prefer spreadsheets).  To use the database, download [DB Browser for SQLite](https://sqlitebrowser.org/dl/) which is free and available in both install and portable format.  ([DB for ed8_map.fx here](https://github.com/eArmada8/ed8pkg2gltf/raw/main/doc/game_transfer_img/ed8_map_switches.db) / [CSV here](https://github.com/eArmada8/ed8pkg2gltf/raw/main/doc/game_transfer_img/ed8_map_switches.csv))
 

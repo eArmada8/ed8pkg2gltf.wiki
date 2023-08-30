@@ -31,18 +31,18 @@ This time we want to preserve the skirt physics, so we will actually add these b
 First, let us make a list of bones that we are transferring, and their parents.  Repeating the steps of the other tutorial, I have deleted parts of Altina’s meshes that I will not use (like hair ties).  I will be keeping Towa's original legs, so Altina’s legs are also deleted.  I then use "Lock groups using VGMap" and "Delete empty (unlocked) vertex groups" similarly to the other tutorial.  I am left with 12 groups that I am transferring.
 
 ```
-FS01 - parent is Hips
-BS01 - parent is Hips
-FS02 - parent is FS01
-BS02 - parent is BS01
-LeftSA01 - parent is Hips
-LeftSB01 - parent is Hips
-LeftSA02 - parent is LeftSA01
-LeftSB02 - parent is LeftSB01
-RightSA01 - parent is Hips
-RightSB01 - parent is Hips
-RightSA02 - parent is RightSA01
-RightSB02 - parent is RightSB01
+FS01 - child of Hips
+BS01 - child of Hips
+FS02 - child of FS01
+BS02 - child of BS01
+LeftSA01 - child of Hips
+LeftSB01 - child of Hips
+LeftSA02 - child of LeftSA01
+LeftSB02 - child of LeftSB01
+RightSA01 - child of Hips
+RightSB01 - child of Hips
+RightSA02 - child of RightSA01
+RightSB02 - child of RightSB01
 ```
 
 *Note:* If you are doing this tutorial with exactly this same model set (C_CHR015->C_CHR041), you might notice that I removed Altina's shoulder pad/shawl thing.  Why?  There are quite a few groups like sm_01 and Left_smA_01, which correspond to the shoulder pad.  However, these do not have physics parameters in the .inf file, and are animated by hand.  Therefore they are *not* good candidates for bone transfer, unless you are prepared to animate them by hand.

@@ -18,7 +18,7 @@ To start, [prepare the recipient model](https://github.com/eArmada8/ed8pkg2gltf/
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/01_02.png)
 
-You will notice that I am actually missing quite a few bones, including FS01, Left and RightSA01, Left and RightSB01, BS01, and the 02 versions of those bones.  These are all skirt bones, and they are all physics bones.  (If you open up the .inf file for the model they come from {chr015.inf}, you will see many physics parameters which govern their spontaneous / calculated motion.) Towa’s mode does not have skirt physics, so we will need to add them. Note that while she does not have skirt physics, this technique can also be adapted to fix incompatible physics *(e.g. changing Rixia’s skirt physics to Juna’s)*.
+You will notice that I am actually missing quite a few bones, including FS01, Left and RightSA01, Left and RightSB01, BS01, and the 02 versions of those bones.  These are all skirt bones, and they are all physics bones.  (If you open up the .inf file for the model they come from {chr015.inf}, you will see many physics parameters which govern their spontaneous / calculated motion.) Towa’s model does not have skirt physics, so we will need to add them. Note that while she does not have skirt physics, this technique can also be adapted to fix incompatible physics *(e.g. changing Rixia’s skirt physics to Juna’s)*.
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/01_08.png)
 

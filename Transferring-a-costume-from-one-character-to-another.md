@@ -63,7 +63,7 @@ Before scanning for missing groups, go ahead and delete any unneeded groups by g
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_tutorial_img/02_07.png)
 
-Looking through the list, almost every bone is available from Tita's skeleton, but LeftChest and RightChest are missing.  (Tita's model does not have breast physics.)  We will have to remove those from the swimsuit model.
+Looking through the list, almost every bone is available from Tita's skeleton, but LeftChest and RightChest are missing.  (Tita's model does not have breast physics.)  We will have to remove those from the swimsuit model.  *(Note: I have a new tutorial on how to preserve physics bones [here](https://github.com/eArmada8/ed8pkg2gltf/wiki/Transferring-a-costume-with-new-physics-bones).)*
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_tutorial_img/02_08.png)
 

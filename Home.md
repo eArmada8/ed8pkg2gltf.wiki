@@ -14,5 +14,7 @@ Please also visit the [Trails Research Group](https://github.com/Trails-Research
   - How to transfer from one game to another using the modding toolset and [ED8 Inject](https://github.com/eArmada8/ed8_inject/releases).  Includes a [database table](https://github.com/eArmada8/ed8pkg2gltf/wiki/Transferring-a-costume-between-CS3--%E2%80%90--CS4--%E2%80%90--Reverie#materials-database) for finding ed8_chr.fx and ed8_map.fx hashes using desired switches.
 - [Transferring a costume from one character to another](https://github.com/eArmada8/ed8pkg2gltf/wiki/Transferring-a-costume-from-one-character-to-another)
   - How to transfer assets from one model to another using the modding toolset.  Note that this involves weight transfer.  Also, this tutorial involves a swimsuit - it is probably safe but open at work at your own discretion.  I also teach how to make a custom DLC package.
+- [Transferring a costume with new physics bones](https://github.com/eArmada8/ed8pkg2gltf/wiki/Transferring-a-costume-with-new-physics-bones)
+  - How to transfer actual bones from one mesh to another, in order to preserve game engine physics (*e.g.* a skirt or a ponytail swaying in the wind).
 - [Link to Toolset README](https://github.com/eArmada8/ed8pkg2gltf/blob/main/README.md)
   - Basic documentation that comes with the toolset, including details like command line options.

@@ -2,8 +2,6 @@
 
 [In my previous tutorial](https://github.com/eArmada8/ed8pkg2gltf/wiki/Transferring-a-costume-from-one-character-to-another), we transferred a costume from one character to another, and we removed the extra bones that were not available on that model.  Specifically, I removed LeftChest and RightChest from Tita's swimsuit, since Tita's model does not have chest physics.  But what if we wanted to preserve those physics?  *We can!*
 
-To my knowledge, most of the bones of a skeleton are used exclusively by the animators, and if those bones are not present on the recipient model, then we are out of luck.  Luckily, many of the bones are primarily manipulated by the *physics system* instead.  These bones (like the skirt bones, hair bones, chest bones, etc), are capable of moving subtly by themselves, which means that preserving them does preserve some of their natural motion with gravity and the wind.  They also tend to either not have children, or their children are also physics bones, which makes porting them very easy.
-
 So today we are going to explore an alternate way to port a costume, where we move parts of the skeleton from one character to another.  It is expected that you have already done [the previous tutorial](https://github.com/eArmada8/ed8pkg2gltf/wiki/Transferring-a-costume-from-one-character-to-another).
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/01_01.png)
@@ -12,7 +10,9 @@ So today we are going to explore an alternate way to port a costume, where we mo
 
 ## Identifying bones
 
-I will be using Towa (C_CHR041.pkg) as a recipient, and Altina (C_CHR015.pkg) as a donor.
+To my knowledge, most of the bones of a skeleton are used exclusively by the animators, and if those bones are not present on the recipient model, then we are out of luck.  Luckily, many of the bones are primarily manipulated by the *physics system* instead.  These bones (like the skirt bones, hair bones, chest bones, etc), are capable of moving subtly by themselves, which means that preserving them does preserve some of their natural motion with gravity and the wind.  They also tend to either not have children, or their children are also physics bones, which makes porting them very easy.
+
+To demonstrate this, I will give Towa a skirt with physics.  I will be using Towa (C_CHR041.pkg) as a recipient, and Altina (C_CHR015.pkg) as a donor.
 
 To start, [prepare the recipient model](https://github.com/eArmada8/ed8pkg2gltf/wiki/Transferring-a-costume-from-one-character-to-another#preparing-the-recipient-model) and [copy over the donor assets](https://github.com/eArmada8/ed8pkg2gltf/wiki/Transferring-a-costume-from-one-character-to-another#copying-assets-from-the-donor-model).  Identify the missing bones, but do not merge or delete them.
 

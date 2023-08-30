@@ -1,8 +1,8 @@
 # Transferring a costume with new physics bones
 
-[In my previous tutorial](https://github.com/eArmada8/ed8pkg2gltf/wiki/Transferring-a-costume-from-one-character-to-another), we transferred a costume from one character to another, and we removed the extra bones that were not available on that model.  Specifically, I removed LeftChest and RightChest from Tita's swimsuit, since Tita's model does not have chest physics.  But what if we wanted to preserve those physics?  We can!
+[In my previous tutorial](https://github.com/eArmada8/ed8pkg2gltf/wiki/Transferring-a-costume-from-one-character-to-another), we transferred a costume from one character to another, and we removed the extra bones that were not available on that model.  Specifically, I removed LeftChest and RightChest from Tita's swimsuit, since Tita's model does not have chest physics.  But what if we wanted to preserve those physics?  *We can!*
 
-To my knowledge, most of the bones of a skeleton are used exclusively by the animators, and if those bones are not present on a model, then we are out of luck.  Luckily, many of the bones are primarily manipulated by the *physics system* instead.  These bones (like the skirt bones, hair bones, chest bones, etc), are capable of moving subtly by themselves, which means that preserving them does preserve some of their natural motion with gravity and the wind.  They also tend to either not have children, or their children are also physics bones, which makes porting them very easy.
+To my knowledge, most of the bones of a skeleton are used exclusively by the animators, and if those bones are not present on the recipient model, then we are out of luck.  Luckily, many of the bones are primarily manipulated by the *physics system* instead.  These bones (like the skirt bones, hair bones, chest bones, etc), are capable of moving subtly by themselves, which means that preserving them does preserve some of their natural motion with gravity and the wind.  They also tend to either not have children, or their children are also physics bones, which makes porting them very easy.
 
 So today we are going to explore an alternate way to port a costume, where we move parts of the skeleton from one character to another.  It is expected that you have already done [the previous tutorial](https://github.com/eArmada8/ed8pkg2gltf/wiki/Transferring-a-costume-from-one-character-to-another).
 
@@ -18,31 +18,31 @@ To start, [prepare the recipient model](https://github.com/eArmada8/ed8pkg2gltf/
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/01_02.png)
 
-You will notice that I am actually missing quite a few bones, including FS01, Left and RightSA01, Left and RightSB01, BS01, and the 02 versions of those bones.  These are all skirt bones, and they are all physics bones.  (If you open up the .inf file for the model they come from {chr015.inf}, you will see many physics parameters which govern their spontaneous / calculated motion.
+You will notice that I am actually missing quite a few bones, including FS01, Left and RightSA01, Left and RightSB01, BS01, and the 02 versions of those bones.  These are all skirt bones, and they are all physics bones.  (If you open up the .inf file for the model they come from {chr015.inf}, you will see many physics parameters which govern their spontaneous / calculated motion.) Towa’s mode does not have skirt physics, so we will need to add them. Note that while she does not have skirt physics, this technique can also be adapted to fix incompatible physics *(e.g. changing Rixia’s skirt physics to Juna’s)*.
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/01_08.png)
 
-Import chr015.gltf to examine where these bones come from.  You can see all those bones are bound directly to the hips.  In the previous tutorial, we would have deleted all these groups, and transferred their weights to Hips.  This will result in a completely stiff skirt, however.
+Import chr015.gltf to examine where these bones come from.  You can see all those bones are bound directly to the hips.  In the previous tutorial, we would have deleted all these groups, and transferred their weights to Hips.  This method is still valid, but it will result in a completely stiff skirt that only moves with the hips.
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/01_03.png)
 
-This time we want to preserve the skirt physics, so we will actually add these bones to the skeleton.  ***NOTE:*** *This can absolutely be done in Blender, by importing / exporting as FBX.  However, I will be doing this with a JSON editor, because it is actually easier to move these peripheral bones this way.  Why?  Because bone transformations are stored *relative* to their parents, which means that I do not need to adjust the matrices to account for differences in size between the donor and the recipient.  In this case, all 12 bones that we want to transfer belong to Hips, and are stored relative to the position of the hips.  Easy!*
+This time we want to preserve the skirt physics, so we will actually add these bones to Towa’s skeleton.  ***NOTE:*** *This can absolutely be done in Blender, by importing / exporting as FBX.  However, I will be doing this with a JSON editor, because it is actually easier to move these peripheral bones this way.  Why?  Because bone transformations are stored *relative* to their parents, which means that I do not need to adjust the matrices to account for differences in size between the donor and the recipient.  In this case, all 12 bones that we want to transfer belong to Hips, and are stored relative to the position of the hips.  Easy!*
 
-First, let us make a list of bones that we are transferring, and their parents.  Repeating the steps of the other tutorial, I have deleted parts of the mesh that I will not use (like hair ties).  I will be keeping Towa's original legs, so those are also deleted.  I then use "Lock groups using VGMap" and "Delete empty (unlocked) vertex groups" similarly to the other tutorial.  I am left with 12 groups that I am transferring.
+First, let us make a list of bones that we are transferring, and their parents.  Repeating the steps of the other tutorial, I have deleted parts of Altina’s meshes that I will not use (like hair ties).  I will be keeping Towa's original legs, so Altina’s legs are also deleted.  I then use "Lock groups using VGMap" and "Delete empty (unlocked) vertex groups" similarly to the other tutorial.  I am left with 12 groups that I am transferring.
 
 ```
 FS01 - parent is Hips
 BS01 - parent is Hips
 FS02 - parent is FS01
-BS02 - parent is FS02
+BS02 - parent is BS01
 LeftSA01 - parent is Hips
 LeftSB01 - parent is Hips
 LeftSA02 - parent is LeftSA01
 LeftSB02 - parent is LeftSB01
 RightSA01 - parent is Hips
 RightSB01 - parent is Hips
-RightSA02 - parent is RightSA02
-RightSB02 - parent is RightSB02
+RightSA02 - parent is RightSA01
+RightSB02 - parent is RightSB01
 ```
 
 *Note:* If you are doing this tutorial with exactly this same model set (C_CHR015->C_CHR041), you might notice that I removed Altina's shoulder pad/shawl thing.  Why?  There are quite a few groups like sm_01 and Left_smA_01, which correspond to the shoulder pad.  However, these do not have physics parameters in the .inf file, and are animated by hand.  Therefore they are *not* good candidates for bone transfer, unless you are prepared to animate them by hand.
@@ -53,9 +53,9 @@ I am going to use [JSON Editor Online](https://jsoneditoronline.org/) to edit th
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/01_04.png)
 
-Here I got lucky, and 6 of the bones are consecutive.  Copy them, and paste them at the end of Towa's hierarchy.  Repeat for the other six (again, lucky, they are all together).
+Here I got lucky, and 6 of the bones are consecutive.  Copy them, and paste them at the end of Towa's hierarchy.  Repeat for the other six (again, lucky, they are all together). *Do not paste any bones into the middle of the list! The parenting is dependent on the order, and disrupting that order will wreck the skeleton!*
 
-Delete the inverse bind matrices.  Unlike the transformation matrices, which are relative and are ready to bind to Towa's skeleton, the inverse bind matrices are *absolute* and therefore will not be accurate.  Delete the inverse bine matrices only (keep the transformation matrices, each is labeled "matrix"), and do not worry about providing new ones.  build_collada.py will calculate new matrices for you automatically.
+Delete the inverse bind matrices.  Unlike the transformation matrices, which are relative to their parents and are ready to bind to Towa's skeleton, the inverse bind matrices are stored as *absolute* transformations and therefore will not be accurate.  They take into account every parent bone all the way to the model root. *You do not need to understand this concept, you just need to know that these matrices are not reusable.* Delete the inverse bine matrices only (keep the transformation matrices, each is labeled "matrix"), and do not worry about providing new ones.  build_collada.py will calculate new matrices for you automatically.
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/01_05.png)
 

@@ -55,7 +55,7 @@ I am going to use [JSON Editor Online](https://jsoneditoronline.org/) to edit th
 
 Here I got lucky, and 6 of the bones are consecutive.  Copy them, and paste them at the end of Towa's hierarchy.  Repeat for the other six (again, lucky, they are all together). *Do not paste any bones into the middle of the list! The parenting is dependent on the order, and disrupting that order will wreck the skeleton!*
 
-Delete the inverse bind matrices.  Unlike the transformation matrices, which are relative to their parents and are ready to bind to Towa's skeleton, the inverse bind matrices are stored as *absolute* transformations and therefore will not be accurate.  They take into account every parent bone all the way to the model root. *You do not need to understand this concept, you just need to know that these matrices are not reusable.* Delete the inverse bine matrices only (keep the transformation matrices, each is labeled "matrix"), and do not worry about providing new ones.  build_collada.py will calculate new matrices for you automatically.
+Delete the inverse bind matrices.  Unlike the transformation matrices, which are relative to their parents and are ready to bind to Towa's skeleton, the inverse bind matrices are stored as *absolute* transformations and therefore will not be accurate.  They take into account every parent bone all the way to the model root. *You do not need to understand this concept, you just need to know that these matrices are not reusable.* Delete the inverse bind matrices only (keep the transformation matrices, each is labeled "matrix"), and do not worry about providing new ones.  build_collada.py will calculate new matrices for you automatically.
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/01_05.png)
 
@@ -63,7 +63,7 @@ All the parent-child relationships must be fixed.  In this case, Bones 108-113 (
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/01_06.png)
 
-Bones 114-119 (FS02, LeftSA02, LeftSB02, RightSA02, RightSB02, BS02) actually belong to bones 108-113 (FS01, LeftSA01, LeftSB01, RightSA01, RightSB01, BS01), respectively.  Update all the children numbers, setting 114 to be the child of 108, 115 to be the child of 109, and so on.
+Bones 114-119 (FS02, LeftSA02, LeftSB02, RightSA02, RightSB02, BS02) actually belong to bones 108-113 (FS01, LeftSA01, LeftSB01, RightSA01, RightSB01, BS01), respectively.  Update all the children numbers, setting 114 to be the child of 108, 115 to be the child of 109, and so on.  *Make sure every bone has a parent - you cannot have orphan bones or build_collada will crash!*
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/01_07.png)
 

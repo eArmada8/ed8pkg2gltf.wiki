@@ -16,5 +16,7 @@ Please also visit the [Trails Research Group](https://github.com/Trails-Research
   - How to transfer assets from one model to another using the modding toolset.  Note that this involves weight transfer.  Also, this tutorial involves a swimsuit - it is probably safe but open at work at your own discretion.  I also teach how to make a custom DLC package.
 - [Transferring a costume with new physics bones](https://github.com/eArmada8/ed8pkg2gltf/wiki/Transferring-a-costume-with-new-physics-bones)
   - How to transfer actual bones from one mesh to another, in order to preserve game engine physics (*e.g.* a skirt or a ponytail swaying in the wind).
+- [Importing animations into Blender](https://github.com/eArmada8/ed8pkg2gltf/wiki/Importing-animations-into-Blender)
+  - How to get animations into Blender.  Perhaps more importantly, how to import animations into Blender in a way that allows you to export those animations back into the game.
 - [Link to Toolset README](https://github.com/eArmada8/ed8pkg2gltf/blob/main/README.md)
   - Basic documentation that comes with the toolset, including details like command line options.

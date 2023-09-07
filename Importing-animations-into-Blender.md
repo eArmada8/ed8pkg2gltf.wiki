@@ -36,6 +36,25 @@ Please note that this is *not* a tutorial on 3D animation in Blender - I am not 
 
 *Note: these images are from applying the transformation to the base model, not the animation model, but the effect is the same.  It is just easier for me to take a screenshot when doing it this way.*
 
+## Finding the animation in Blender
+
+To find the animation, first select it in the Outliner.  It belongs to up_point, and is right above Pose and Armature.
+
+- Expand VisualSceneNode, and up_point.  Select Animation.
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/ani_tutorial_img/01_06.png)
+
+- On the Timeline editor, zoom out until you see the animation.  The first frame of this animation is actually frame 320.  You can also open up animation_metadata.json in a text editor, and you would see that the start time for chr011_WALK is 13.333 seconds, which is frame 320 when the animation plays at 24 frames per second.
+
+```
+"chr011_WALK": {
+            "starttime_offset": [
+                13.333333015441895
+            ],
+```
+
+- If you set the starting frame to 320 and the ending frame to 349, then pressing the play button will cause the animation to loop smoothly.
+
 ## Compiling the model
 
 - Once you are done, export your animation as .glb and overwrite the original.

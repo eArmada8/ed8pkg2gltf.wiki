@@ -44,7 +44,7 @@ To find the animation, first select it in the Outliner.  It belongs to up_point,
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/ani_tutorial_img/01_06.png)
 
-- On the Timeline editor, zoom out until you see the animation.  The first frame of this animation is actually frame 320.  You can also open up animation_metadata.json in a text editor, and you would see that the start time for chr011_WALK is 13.333 seconds, which is frame 320 when the animation plays at 24 frames per second.
+- On the Timeline editor, zoom out until you see the animation (mouse wheel scroll).  The first frame of this animation is actually frame 320.  You can also open up animation_metadata.json in a text editor, and you would see that the start time for chr011_WALK is 13.333 seconds, which is frame 320 when the animation plays at 24 frames per second.
 
 ```
 "chr011_WALK": {

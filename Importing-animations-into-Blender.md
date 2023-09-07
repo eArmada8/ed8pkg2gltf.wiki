@@ -1,8 +1,8 @@
 ### Importing animations into Blender
 
-Blender's glTF import tool a little idiosyncratic, which means there are a few steps to getting animations into Blender successfully.  Also, as far as I can tell, there is no easy way to merge a model and an animation for that model in Blender, so we will use an included tool to make this successful.
+Blender's glTF import tool a little idiosyncratic, which means there are a few steps to getting animations into Blender successfully.  Also, as far as I can tell, there is no easy way to merge a model and an animation for that model in Blender, so we will use my included tool for this step.
 
-You want to know how to get a model into Blender and through the compilation process in the first place.  Please try [this tutorial](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial) at least once, then come back.
+You want to know how to get a model into Blender and through the compilation process in the first place.  Please try [this tutorial](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial) at least once (the decompile and recompile steps), then come back.
 
 Please note that this is *not* a tutorial on 3D animation in Blender - I am not an animator and I do not know how to animate.  This is a tutorial on how to get animations into and out of Blender, and back into the game.  Please consult other tutorials on animating in Blender.
 
@@ -18,11 +18,11 @@ Please note that this is *not* a tutorial on 3D animation in Blender - I am not 
 
 *Left: The animation as-is.  Right: The animation, merged with the model.*
 
-- Copy the .glb file from the model directory to the animation directory.  (If you want to see textures, then also copy over the images which are typically in the assetconv_temp folder and convert any BC7 textures into DXT1 or DXT5.)  The .glb file you need is the model that has the root name of your animation.  For example, since my animations all start with chr011 (e.g. chr011_BTL_WALK.glb), then I need chr011.glb.
+- Copy the .glb file from the model directory to the animation directory.  (If you want to see textures, then also copy over the images which are typically in the assetconv_temp folder and convert any BC7 textures into DXT1 or DXT5.  Or use uyjulian's [original tool](https://github.com/uyjulian/ed8pkg2glb) - the latest version creates a .glb with embedded PNG textures!)  The .glb file you need is the model that has the root name of your animation.  For example, since my animations all start with chr011 (e.g. chr011_BTL_WALK.glb), then I need chr011.glb.
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/ani_tutorial_img/01_02.png)
 
-- Place merge_model_into_animations.py into the folder with the animations, and double click the script.  *NOTE:  I actually recommend running ```python merge_model_into_animations.py``` from the command line.*  This script will insert all the model data into each animation (notice that the file size of each animation will be substantially larger).
+- Place merge_model_into_animations.py into the folder with the animations, and double click the script.  This script will insert all the model data into each animation (notice that the resultant file size of each animation will be substantially larger).  *NOTE:  Like all my tools, I actually recommend running ```python merge_model_into_animations.py``` from the command line so that you can see error messages.*
 
 ## Correctly importing glTF models into Blender
 
@@ -44,7 +44,7 @@ To find the animation, first select it in the Outliner.  It belongs to up_point,
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/ani_tutorial_img/01_06.png)
 
-- On the Timeline editor, zoom out until you see the animation (mouse wheel scroll).  The first frame of this animation is actually frame 320.  You can also open up animation_metadata.json in a text editor, and you would see that the start time for chr011_WALK is 13.333 seconds, which is frame 320 when the animation plays at 24 frames per second.
+- On the Timeline editor, zoom out until you see the animation (mouse wheel scroll).  The first frame of this animation is actually frame 320.  You can also open up **animation_metadata.json** in a text editor, and you would see that the start time for chr011_WALK is 13.333 seconds, which is frame 320 when the animation plays at 24 frames per second.
 
 ```
 "chr011_WALK": {
@@ -57,11 +57,11 @@ To find the animation, first select it in the Outliner.  It belongs to up_point,
 
 ## Compiling the model
 
-- Once you are done, export your animation as .glb and overwrite the original.
+- Once you are done, export your animation as .glb and overwrite the original.  build_collada.py will ignore the model inside your .glb and export only the animation data; you do not need to remove the model prior to compile.
 
 - [Recompile the model](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial#re-compiling-the-model).
 
-- Note that you may need to update ani script with your new start and stop times.  This is beyond the scope of this tutorial; please visit the [Trails Research Group](https://github.com/Trails-Research-Group#trails-of-cold-steel-series) for more information.
+- Note that you *may* need to update ani script with your new start and stop times.  This is beyond the scope of this tutorial; please visit the [Trails Research Group](https://github.com/Trails-Research-Group#trails-of-cold-steel-series) for more information.
 
 - Place your new .pkg file in the correct folder (see [the basic tutorial](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial)).  If everything went well, your animation should play in-game!
 

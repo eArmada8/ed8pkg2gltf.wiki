@@ -166,7 +166,13 @@ And since the normal map is MIRROR/REPEAT/REPEAT, this is the correct node tree 
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/material_img/01_07.png)
 
-*Note: You do *not* need to re-create these node trees, unless for some reason you need to see the results in Blender.  I have only put them together for illustration purposes.*
+*Note: You do *not* need to re-create these node trees, unless for some reason you need to see the results in Blender.  I have only put them together for illustration purposes.  However, if you want to re-create the node tree, they can be found in the Add menu at the top of the Shader editor, right above the nodes.*
+
+```
+UV Map: Add -> Input -> UV Map
+Separate / Combine XYZ: Add -> Convertor -> Separate / Combine XYZ
+Ping-Pong / Mirror: Add -> Convertor -> Math
+```
 
 [Please try this interactive wrap tool](https://webglfundamentals.org/webgl/webgl-3d-textures-repeat-clamp.html) to see REPEAT, CLAMP_TO_EDGE and MIRROR in action!  This tool is from [here](https://webglfundamentals.org/webgl/lessons/webgl-3d-textures.html).
 

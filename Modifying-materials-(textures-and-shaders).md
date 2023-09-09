@@ -171,7 +171,7 @@ And since the normal map is MIRROR/REPEAT/REPEAT, this is the correct node tree 
 ```
 UV Map: Add -> Input -> UV Map
 Separate / Combine XYZ: Add -> Convertor -> Separate / Combine XYZ
-Ping-Pong / Mirror: Add -> Convertor -> Math
+Ping-Pong / Wrap: Add -> Convertor -> Math
 ```
 
 [Please try this interactive wrap tool](https://webglfundamentals.org/webgl/webgl-3d-textures-repeat-clamp.html) to see REPEAT, CLAMP_TO_EDGE and MIRROR in action!  This tool is from [here](https://webglfundamentals.org/webgl/lessons/webgl-3d-textures.html).

@@ -246,6 +246,8 @@ Trails into Reverie
 
 First, the .pkg itself must be factored for DLC.
 
+*Please learn to do these steps by following the tutorial at least once.*  However, once you are comfortable with these steps and how to troubleshoot them, try out the [TrailsDLCRenamer](https://github.com/SheLikesCloth/TrailsDLCRename) by [github.com/SheLikesCloth](https://github.com/SheLikesCloth/) - it automates renaming the build folder, editing the metadata, editing assets_D3D11.xml, the cluster path!
+
 Optional:  Tita's original C_CHR027.pkg has one image that is BC1 instead of BC7 - which means it must be converted to BC7 or be flipped upside down before compiling.  This was not an issue before, since the game will preferentially pull the image from assets.pka to improve performance, so we were not getting the upside down texture.  Since we are preparing a proper dlc though, let's fix that.  Open chr/images/chr027_eyes_a.dds in Paint.NET or GIMP, and save as BC7 UNORM, overwriting the original.
 
 Let's convert the .pkg to DLC.  I'm going to rename the PKG to C_CHR027_C65 since that doesn't exist (and all the other C65's are swimsuits).  Rename the build folder from C_CHR027 to C_CHR027_C65.

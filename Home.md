@@ -18,5 +18,7 @@ Please also visit the [Trails Research Group](https://github.com/Trails-Research
   - How to transfer actual bones from one mesh to another, in order to preserve game engine physics (*e.g.* a skirt or a ponytail swaying in the wind).
 - [Importing animations into Blender](https://github.com/eArmada8/ed8pkg2gltf/wiki/Importing-animations-into-Blender)
   - How to get animations into Blender.  Perhaps more importantly, how to import animations into Blender in a way that allows you to export those animations back into the game.
+- [Using customTRS to adapt animations from one character to another](https://github.com/eArmada8/ed8pkg2gltf/wiki/Using-customTRS-to-adapt-animations-from-one-character-to-another)
+  - How to use a customizable version of my merge animation tool to remove bone scaling etc, to allow the use of one character's animations with a different character.
 - [Link to Toolset README](https://github.com/eArmada8/ed8pkg2gltf/blob/main/README.md)
   - Basic documentation that comes with the toolset, including details like command line options.

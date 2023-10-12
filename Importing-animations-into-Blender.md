@@ -24,6 +24,8 @@ Please note that this is *not* a tutorial on 3D animation in Blender - I am not 
 
 - Place merge_model_into_animations.py into the folder with the animations, and double click the script.  This script will insert all the model data into each animation (notice that the resultant file size of each animation will be substantially larger).  *NOTE:  Like all my tools, I actually recommend running ```python merge_model_into_animations.py``` from the command line so that you can see error messages.*
 
+*In case you are wondering - yes, it is possible to use a different character's model.  I recommend using [the customTRS version of my merge script](https://github.com/eArmada8/ed8pkg2gltf/wiki/Using-customTRS-to-adapt-animations-from-one-character-to-another) for this purpose.*
+
 ## Correctly importing glTF models into Blender
 
 - When importing the model into Blender, be sure to set Bone Dir to "Blender (best for re-importing)".

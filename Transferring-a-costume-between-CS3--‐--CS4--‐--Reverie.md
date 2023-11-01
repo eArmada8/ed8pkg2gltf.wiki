@@ -28,7 +28,7 @@ Your package is now compatible!  To get it to load in game, you can either [make
 
 5. Replace Estelle's default costume with the towel costume.  Double-click aa_inject_model.py or run ```python aa_inject_model.py C_CHR081_C02 C_CHR081``` to replace the model.  Now you can see it in game!
 
-*Aside:* [You can use this tool to replace one character with another character](https://github.com/eArmada8/ed8_inject/wiki/Swapping-costumes-and-characters-using-ED8-Inject).  [Use t_name.tbl to find the models you need](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial#obtaining-and-decompiling-a-model) - to swap a character, swap "model", "face" and "default_face".
+*Aside:* You can use this tool to [replace one character with another character](https://github.com/eArmada8/ed8_inject/wiki/Swapping-costumes-and-characters-using-ED8-Inject#character-swaps).  [Use t_name.tbl to find the models you need](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial#obtaining-and-decompiling-a-model) - to swap a character, swap "model", "face" and "default_face".
 
 ## Material replacement
 

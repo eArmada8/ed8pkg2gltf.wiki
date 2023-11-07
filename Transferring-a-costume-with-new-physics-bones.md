@@ -14,7 +14,7 @@ To my knowledge, most of the bones of a skeleton are used exclusively by the ani
 
 To demonstrate this, I will give Towa a skirt with physics.  I will be using Towa (C_CHR041.pkg) as a recipient, and Altina (C_CHR015.pkg) as a donor.
 
-To start, [prepare the recipient model](https://github.com/eArmada8/ed8pkg2gltf/wiki/Transferring-a-costume-from-one-character-to-another#preparing-the-recipient-model) and [copy over the donor assets](https://github.com/eArmada8/ed8pkg2gltf/wiki/Transferring-a-costume-from-one-character-to-another#copying-assets-from-the-donor-model).  Identify the missing bones, but do not merge or delete them.
+To start, [obtain and decompile both models](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial#obtaining-and-decompiling-a-model).  Identify the missing bones, but do not merge or delete them.
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/01_02.png)
 
@@ -22,27 +22,29 @@ You will notice that I am actually missing quite a few bones, including FS01, Le
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/01_08.png)
 
-Import chr015.gltf to examine where these bones come from.  You can see all those bones are bound directly to the hips.  In the previous tutorial, we would have deleted all these groups, and transferred their weights to Hips.  This method is still valid, but it will result in a completely stiff skirt that only moves with the hips.
+Examining chr015.glb, you can see where these bones come from.  You can see all those bones are bound directly to the hips.  In the previous tutorial, we would have deleted all these groups, and transferred their weights to Hips.  This method is still valid, but it will result in a completely stiff skirt that only moves with the hips.
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/01_03.png)
 
-This time we want to preserve the skirt physics, so we will actually add these bones to Towa’s skeleton.  ***NOTE:*** *This can absolutely be done in Blender, by importing / exporting as FBX.  However, I will be doing this with a JSON editor, because it is actually easier to move these peripheral bones this way.  Why?  Because bone transformations are stored *relative* to their parents, which means that I do not need to adjust the matrices to account for differences in size between the donor and the recipient.  In this case, all 12 bones that we want to transfer belong to Hips, and are stored relative to the position of the hips.  Easy!*
+This time we want to preserve the skirt physics, so we will actually add these bones to Towa’s skeleton.
+
+*NOTE: [I am following the prior tutorial](https://github.com/eArmada8/ed8pkg2gltf/wiki/Transferring-a-costume-from-one-character-to-another#copying-assets-from-the-donor-model) to identify bones by deleting vertex groups and locking them - but there is no need to save your work because we will not use any of these meshes!   **This is only for planning.**  Do not bother to copy files, delete files, backup files, etc.  Just open them in Blender, examine them, and take notes.*
 
 First, let us make a list of bones that we are transferring, and their parents.  Repeating the steps of the other tutorial, I have deleted parts of Altina’s meshes that I will not use (like hair ties).  I will be keeping Towa's original legs, so Altina’s legs are also deleted.  I then use "Lock groups using VGMap" and "Delete empty (unlocked) vertex groups" similarly to the other tutorial.  I am left with 12 groups that I am transferring.
 
 ```
 FS01 - child of Hips
-BS01 - child of Hips
 FS02 - child of FS01
-BS02 - child of BS01
 LeftSA01 - child of Hips
-LeftSB01 - child of Hips
 LeftSA02 - child of LeftSA01
+LeftSB01 - child of Hips
 LeftSB02 - child of LeftSB01
 RightSA01 - child of Hips
-RightSB01 - child of Hips
 RightSA02 - child of RightSA01
+RightSB01 - child of Hips
 RightSB02 - child of RightSB01
+BS01 - child of Hips
+BS02 - child of BS01
 ```
 
 *Note:* If you are doing this tutorial with exactly this same model set (C_CHR015->C_CHR041), you might notice that I removed Altina's shoulder pad/shawl thing.  Why?  There are quite a few groups like sm_01 and Left_smA_01, which correspond to the shoulder pad.  However, these do not have physics parameters in the .inf file, and are animated by hand.  Therefore they are *not* good candidates for bone transfer, unless you are prepared to animate them by hand.
@@ -51,7 +53,7 @@ Finally, I made a plan to keep meshes 01-07, 11 and 13 from C_CHR041 (Towa).  I 
 
 ## Transferring bones
 
-First, prepare your work folder (C_CHR041).  Delete the meshes folder entirely, we will not use it.
+Now it is time to transfer the bones from Altina's skeleton to Towa's.  First, prepare your work folder (C_CHR041).  Delete the meshes folder entirely, we will not use it.
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/02_01.png)
 
@@ -133,7 +135,7 @@ Select Altina (whatever is left of her) and Delete Hierarchy to remove the remai
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/03_08.png)
 
-Export as untitled.glb (File menu -> Export -> glTF 2.0). Turn on Tangents export (Geometry -> Mesh -> Tangents).
+Export as a new .glb file (File menu -> Export -> glTF 2.0). Turn on Tangents export (Geometry -> Mesh -> Tangents).  Here I just kept the default name of untitled.glb.
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/03_09.png)
 
@@ -163,9 +165,17 @@ Replace the ```locators``` section with the real section from C_CHR041 (Towa), t
 
 ## Finishing the model
 
-There is still work to do, changing texture colors, bonding the head to the neck, customizing the model, etc.  However, now is a good time to make sure our model works.  [Recompile the model](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial#re-compiling-the-model).  If you followed every step correctly, you should now have a working model!
+There is still work to do, changing texture colors, bonding the head to the neck, customizing the model, etc.  However, now is a good time to make sure our model works.
+
+Copy all the textures (\*.dds) and compiled shaders (ed8_chr.fx#****) that you need from your donor (Altina) to your work folder.  I just copied all the textures and all the shaders (skipping duplicates) because the compile scripts will not incorporate unneeded files into the final model.
+
+[Recompile the model](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial#re-compiling-the-model).  If you followed every step correctly, you should now have a working model!
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/04_06.png)
+
+As you can see, there are a bunch of duplicate meshes because we have not yet edited any of our meshes.  For example, I want to keep Altina's hands, but they are in the same submesh as her legs, which I need to delete.
+
+However, we will no longer be working with the full glb model.  Save your work as a .blend file, and then open a new blank workspace in Blender.  Import all your .ib/.vb files.
 
 You can now proceed with [removing all the parts of the meshes](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial#basic-mesh-modification) you do not need from meshes, [connecting the donor and recipient meshes](https://github.com/eArmada8/ed8pkg2gltf/wiki/Transferring-a-costume-from-one-character-to-another#connecting-the-recipient-and-donor-meshes), and [modifying textures](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial#basic-texture-replacement), etc.
 

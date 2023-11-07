@@ -71,7 +71,7 @@ Scale your donor model to match your recipient model.  Object -> Transform -> Sc
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/02_04.png)
 
-Expand out Altina's entry and select the Armature.  (Armature.001 in the picture)
+Expand out Altina's entry and select the Armature.  (Armature.001, under up_point.001 in the picture)
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/02_05.png)
 
@@ -85,11 +85,11 @@ Separate the skirt bones away from Altina.  (Armature menu -> Separate Bones)
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/02_07.png)
 
-You should now see a new base model, Altina.001.  This only contains your skirt bones.
+You should now see a new skeleton, up_point.002, that only contains your skirt bones.
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/02_08.png)
 
-Go into Object Mode.  Select Altina.001, then select Towa.  (Towa's skeleton should be outlined in orange, and Altina's in red)  Join the skirt bones to Towa's model (Object menu -> Join).  *As always, be careful of the join direction: A->B is **not** the same as B->A!  Altina.001 should be gone, and Towa should remain.*
+Go into Object Mode.  Select up_point.002, then select Towa’s skeleton (up_point).  (Towa's skeleton should be outlined in orange, and Altina's in red)  Join the skirt bones to Towa's model (Object menu -> Join).  *As always, be careful of the join direction: A->B is **not** the same as B->A!  up_point.002 should be gone, and Towa’s up_point should remain.*
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/02_09.png)
 

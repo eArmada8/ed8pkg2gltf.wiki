@@ -141,7 +141,7 @@ Export as a new .glb file (File menu -> Export -> glTF 2.0). Turn on Tangents ex
 
 ## Extracting meshes and making metadata
 
-Remember when we deleted metadata.json the meshes folder?  It is time to fill that folder with the assets from untitled.glb.  We want to have complete .vgmaps for this next step, so edit extract_from_gltf.py and change line 25 ```complete_vgmaps_default``` to True.
+Remember when we deleted metadata.json the meshes folder?  It is time to fill that folder with the assets from untitled.glb.  We want to have complete .vgmaps for this next step, so edit extract_from_gltf.py and change line 13 ```complete_vgmaps_default``` to True.
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/04_01.png)
 

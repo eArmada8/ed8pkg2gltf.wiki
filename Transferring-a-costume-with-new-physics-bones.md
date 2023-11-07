@@ -59,11 +59,15 @@ Now it is time to transfer the bones from Altina's skeleton to Towa's.  First, p
 
 Backup metadata.json.  We will need the information from it.  Remove it from the work folder.
 
-Import chr041.glb with [Bone Dir set to "Blender (best for re-importing)"](https://github.com/eArmada8/ed8pkg2gltf/wiki/Manipulating-the-skeleton#modifying-a-skeleton-in-blender).  *Do not rename this model (VisualSceneNode)*  Import chr015.glb with the same settings.  *Optional: Name it Altina, to reduce confusion.*
+In Blender, start with a new, empty workspace (File -> New -> General).  If you have the default objects, remove those.
 
-*NOTE: Be sure to import your recipient first, then your donor!  Certain duplicate structures are automatically renamed by Blender to avoid conflicts, and we do not want anything in the recipient renamed.*
+Import chr041.glb with [Bone Dir set to "Blender (best for re-importing)"](https://github.com/eArmada8/ed8pkg2gltf/wiki/Manipulating-the-skeleton#modifying-a-skeleton-in-blender).  *Do not rename this model, it should remain VisualSceneNode because that is what the game expects.*
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/02_02.png)
+
+Import chr015.glb with the same settings.  *Optional: Name it Altina, to reduce confusion.*
+
+*NOTE: Be sure to import your recipient first, then your donor!  Certain duplicate structures are automatically renamed by Blender to avoid conflicts, and we do not want anything in the recipient renamed.*
 
 Scale your donor model to match your recipient model.  Object -> Transform -> Scale, then pull the mesh until neck lines up with the head.  Then apply your changes (Object -> Apply -> Scale).  (Since we are transferring the skirt bones, it is arguably most important to match the level of the hips, but this can be hard to see.)
 
@@ -178,6 +182,12 @@ As you can see, there are a bunch of duplicate meshes because we have not yet ed
 However, we will no longer be working with the full glb model.  Save your work as a .blend file, and then open a new blank workspace in Blender.  Import all your .ib/.vb files.
 
 You can now proceed with [removing all the parts of the meshes](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial#basic-mesh-modification) you do not need from meshes, [connecting the donor and recipient meshes](https://github.com/eArmada8/ed8pkg2gltf/wiki/Transferring-a-costume-from-one-character-to-another#connecting-the-recipient-and-donor-meshes), and [modifying textures](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial#basic-texture-replacement), etc.
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/04_07.png)
+
+Here is the mod after removing all the extra mesh that we did not need!
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/04_08.png)
 
 ## Implementing the physics
 

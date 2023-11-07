@@ -47,33 +47,127 @@ RightSB02 - child of RightSB01
 
 *Note:* If you are doing this tutorial with exactly this same model set (C_CHR015->C_CHR041), you might notice that I removed Altina's shoulder pad/shawl thing.  Why?  There are quite a few groups like sm_01 and Left_smA_01, which correspond to the shoulder pad.  However, these do not have physics parameters in the .inf file, and are animated by hand.  Therefore they are *not* good candidates for bone transfer, unless you are prepared to animate them by hand.
 
+Finally, I made a plan to keep meshes 01-07, 11 and 13 from C_CHR041 (Towa).  I will keep meshes 02-03, 07-09 from C_CHR015 (Altina).
+
 ## Transferring bones
 
-I am going to use [JSON Editor Online](https://jsoneditoronline.org/) to edit the metadata.  Open metadata.json for Towa on the left, and Altina on the right.
+First, prepare your work folder (C_CHR041).  Delete the meshes folder entirely, we will not use it.
 
-![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/01_04.png)
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/02_01.png)
 
-Here I got lucky, and 6 of the bones are consecutive.  Copy them, and paste them at the end of Towa's hierarchy.  Since Towa's last bone is 107, the new bones will become 108-113.  Repeat for the other six (again, lucky, they are all together), which will become 114-119.  If your bones are not consecutive like mine, just copy them one at a time.  *Do not paste any bones into the middle of the list! The parenting is dependent on the order, and disrupting that order will wreck the skeleton!*
+Backup metadata.json.  We will need the information from it.  Remove it from the work folder.
 
-Delete the inverse bind matrices ("meshname_imtx").  Unlike the transformation matrices, which are relative to their parents and are ready to bind to Towa's skeleton, the inverse bind matrices are stored as *absolute* transformations and therefore will not be accurate.  They take into account every parent bone all the way to the model root. *You do not need to understand this concept, you just need to know that these matrices are not reusable.* Delete the inverse bind matrices only (keep the transformation matrices, each is labeled "matrix"), and do not worry about providing new ones.  build_collada.py will calculate new matrices for you automatically.
+Import chr041.glb with [Bone Dir set to "Blender (best for re-importing)"](https://github.com/eArmada8/ed8pkg2gltf/wiki/Manipulating-the-skeleton#modifying-a-skeleton-in-blender).  *Do not rename this model (VisualSceneNode)*  Import chr015.glb with the same settings.  *Optional: Name it Altina, to reduce confusion.*
 
-![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/01_05.png)
+*NOTE: Be sure to import your recipient first, then your donor!  Certain duplicate structures are automatically renamed by Blender to avoid conflicts, and we do not want anything in the recipient renamed.*
 
-All the parent-child relationships must be fixed.  In this case, Bones 108-113 (FS01, LeftSA01, LeftSB01, RightSA01, RightSB01, BS01) all belong to Hips, so find Hips (bone 6 on this hierarchy) and add 108-113 to the list of children.
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/02_02.png)
 
-![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/01_06.png)
+Scale your donor model to match your recipient model.  Object -> Transform -> Scale, then pull the mesh until neck lines up with the head.  Then apply your changes (Object -> Apply -> Scale).  (Since we are transferring the skirt bones, it is arguably most important to match the level of the hips, but this can be hard to see.)
 
-Bones 114-119 (FS02, LeftSA02, LeftSB02, RightSA02, RightSB02, BS02) actually belong to bones 108-113 (FS01, LeftSA01, LeftSB01, RightSA01, RightSB01, BS01), respectively.  Update all the children numbers, setting 114 to be the child of 108, 115 to be the child of 109, and so on.  *Make sure every bone has a parent - you cannot have orphan bones or build_collada will crash!*
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/02_03.png)
 
-![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/01_07.png)
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/02_04.png)
 
-Save your metadata.json.
+Expand out Altina's entry and select the Armature.  (Armature.001 in the picture)
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/02_05.png)
+
+Go into Edit Mode.  Then expand out the entire skeleton, and select all the skirt bones at once.  (Click on FS01, then SHIFT-click on BS02.  *Be sure to do this in the [Outliner](https://docs.blender.org/manual/en/latest/editors/outliner/introduction.html), because the inner bones are hidden inside her mesh!*)
+
+*Note that the parent of FS01 is Hips.  You **must** start with a bone that is attached to a bone that already exists on your recipient model!  We start with FS01 because Towa does have Hips.  We cannot start with FS02 because Atina does not have FS01, which is the parent of FS02.*
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/02_06.png)
+
+Separate the skirt bones away from Altina.  (Armature menu -> Separate Bones)
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/02_07.png)
+
+You should now see a new base model, Altina.001.  This only contains your skirt bones.
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/02_08.png)
+
+Go into Object Mode.  Select Altina.001, then select Towa.  (Towa's skeleton should be outlined in orange, and Altina's in red)  Join the skirt bones to Towa's model (Object menu -> Join).  *As always, be careful of the join direction: A->B is **not** the same as B->A!  Altina.001 should be gone, and Towa should remain.*
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/02_09.png)
+
+The skirt bones are now part of Towa's Armature, but they are not yet properly attached to the skeleton (FS01, etc should be a child of Hips).  Select Towa's armature, and once again go into Edit Mode.
+
+In Edit Mode, *in the [Outliner](https://docs.blender.org/manual/en/latest/editors/outliner/introduction.html)*, click on FS01, Shift-click on BS01 (so that all 6 root skirt bones are selected), then CTRL-click on Hips.  (You can try to do this in the 3D viewport, but it would be difficult since you cannot see either the root skirt bones or Hips with meshes in the way.)
+
+Parent the skirt bones to Hips.  (Armature menu -> Parent -> Make.)  When presented with the options, select Keep Offset.
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/02_10.png)
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/02_11.png)
+
+The skirt bones have now been attached to Towa's skeleton!
+
+## Transferring meshes from the donor to the recipient
+
+The skeleton is now ready to receive meshes.  Go into Object mode.  Delete the meshes from your recipient that you are not going to keep.  Here, I am deleting 00, 08-10, and 12.
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/03_01.png)
+
+We are now going to fuse the remaining meshes into a single mesh with separate submeshes.  Rename the first remaining mesh (01), removing the suffix - both the node (orange triangle) and the mesh (green triangle) should be renamed from ```polySurface5056_01``` to ```polySurface5056```.
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/03_02.png)
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/03_03.png)
+
+Select all the meshes except polySurface5056 (click, Shift-click), then select polySurface5056 last (Ctrl-click).  Join the meshes.  (Object Mode -> Object Menu -> Join, or Ctrl-J).
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/03_04.png)
+
+polySurface5056 should now have 9 submeshes.
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/03_05.png)
+
+Now join the meshes that you intend to keep from Altina (02,03,07,08,09) to polySurface5056.  polySurface5056 should now have 14 submeshes.
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/03_06.png)
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/03_07.png)
+
+Select Altina (whatever is left of her) and Delete Hierarchy to remove the remainder of the model.  When you export, you want to export only a single model, since the game (and my scripts) only accept single models.
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/03_08.png)
+
+Export as untitled.glb (File menu -> Export -> glTF 2.0). Turn on Tangents export (Geometry -> Mesh -> Tangents).
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/03_09.png)
+
+## Extracting meshes and making metadata
+
+Remember when we deleted metadata.json the meshes folder?  It is time to fill that folder with the assets from untitled.glb.  We want to have complete .vgmaps for this next step, so edit extract_from_gltf.py and change line 25 ```complete_vgmaps_default``` to True.
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/04_01.png)
+
+From the command line, run extract_from_gltf.py on your new .glb file.  ```python extract_from_gltf.py untitled.glb```  (Or you can double click extract_from_gltf.py and it will attempt to work on every .glb file it finds.  Just ignore then output of chr041.glb.)
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/04_02.png)
+
+Go into the new ```untitled``` folder, and copy the meshes folder and metadata.json into the main work folder.
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/04_03.png)
+
+Open up the skeleton metadata.json.  Replace ```name``` and ```pkg_name``` with the correct entries from the original metadata.json (not shown).  This is the skeleton ```materials``` section, grab the real entries from the original metadata.json files from C_CHR041 (Towa) and C_CHR015 (Altina) and replace these useless entries with the real entries.
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/04_04.png)
+
+Keep the ```heirarchy``` section.
+
+Replace the ```locators``` section with the real section from C_CHR041 (Towa), the recipient.
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/04_05.png)
 
 ## Finishing the model
 
-You can now proceed with [connecting the donor and recipient meshes](https://github.com/eArmada8/ed8pkg2gltf/wiki/Transferring-a-costume-from-one-character-to-another#connecting-the-recipient-and-donor-meshes), and [transferring over the materials](https://github.com/eArmada8/ed8pkg2gltf/wiki/Transferring-a-costume-from-one-character-to-another#copying-materials-from-the-donor-model-textures-and-shaders).
+There is still work to do, changing texture colors, bonding the head to the neck, customizing the model, etc.  However, now is a good time to make sure our model works.  [Recompile the model](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial#re-compiling-the-model).  If you followed every step correctly, you should now have a working model!
 
-You should now be able to run build_collada.py and, if there were no errors, RunMe.bat!
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/04_06.png)
+
+You can now proceed with [removing all the parts of the meshes](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial#basic-mesh-modification) you do not need from meshes, [connecting the donor and recipient meshes](https://github.com/eArmada8/ed8pkg2gltf/wiki/Transferring-a-costume-from-one-character-to-another#connecting-the-recipient-and-donor-meshes), and [modifying textures](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial#basic-texture-replacement), etc.
 
 ## Implementing the physics
 

@@ -99,7 +99,7 @@ Go into Object Mode.  Select up_point.002, then select Towa’s skeleton (up_poi
 
 The skirt bones are now part of Towa's Armature, but they are not yet properly attached to the skeleton (FS01, etc should be a child of Hips).  Select Towa's armature, and once again go into Edit Mode.
 
-In Edit Mode, *in the [Outliner](https://docs.blender.org/manual/en/latest/editors/outliner/introduction.html)*, click on FS01, Shift-click on BS01 (so that all 6 root skirt bones are selected), then CTRL-click on Hips.  (You can try to do this in the 3D viewport, but it would be difficult since you cannot see either the root skirt bones or Hips with meshes in the way.)
+In Edit Mode, *in the [Outliner](https://docs.blender.org/manual/en/latest/editors/outliner/introduction.html)*, click on FS01, Ctrl-click on the other 5 root skirt bones, then finally Ctrl-click on Hips.  (The final bone you click will be the new parent of all the other bones you clicked.)  *Note: You can try to do this in the 3D viewport, but it would be difficult since you cannot see either the root skirt bones or Hips with meshes in the way.*
 
 Parent the skirt bones to Hips.  (Armature menu -> Parent -> Make.)  When presented with the options, select Keep Offset.
 
@@ -124,6 +124,8 @@ We are now going to fuse the remaining meshes into a single mesh with separate s
 Select all the meshes except polySurface5056 (click, Shift-click), then select polySurface5056 last (Ctrl-click).  Join the meshes.  (Object Mode -> Object Menu -> Join, or Ctrl-J).
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_newbones_img/03_04.png)
+
+*Note: In the screenshot above, you can see that the original polySurface5056 (directly underneath VisualSceneNode) has been automatically renamed to polySurface5056.001 when we gave the polySurface5056 name to our mesh node.  You can safely delete polySurface5056.001, or leave it in place.  Either way, the game will use the correct node.*
 
 polySurface5056 should now have 9 submeshes.
 

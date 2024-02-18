@@ -52,7 +52,9 @@ You can see that 6 shaders are unavailable in CS3, #5FA9, #8050, #ACB3, #C8CD, #
 
 ### Materials Database
 
-3. We will need to replace these materials, but first we will need to find suitable replacements.  [Download my database of ed8_chr.fx switches here](https://github.com/eArmada8/ed8pkg2gltf/raw/main/doc/game_transfer_img/ed8_chr_switches.db) (also [available in CSV](https://github.com/eArmada8/ed8pkg2gltf/raw/main/doc/game_transfer_img/ed8_chr_switches.csv)  for those who prefer spreadsheets).  To use the database, download [DB Browser for SQLite](https://sqlitebrowser.org/dl/) which is free and available in both install and portable format.  ([DB for ed8_map.fx here](https://github.com/eArmada8/ed8pkg2gltf/raw/main/doc/game_transfer_img/ed8_map_switches.db) / [CSV here](https://github.com/eArmada8/ed8pkg2gltf/raw/main/doc/game_transfer_img/ed8_map_switches.csv))
+3. We will need to replace these materials, but first we will need to find suitable replacements.  [Download my database of ed8_chr.fx switches here](https://github.com/eArmada8/ed8pkg2gltf/raw/main/doc/game_transfer_img/ed8_chr_switches.db) (also [available in CSV](https://github.com/eArmada8/ed8pkg2gltf/raw/main/doc/game_transfer_img/ed8_chr_switches.csv)  for those who prefer spreadsheets).  To use the database, download [DB Browser for SQLite](https://sqlitebrowser.org/dl/) which is free and available in both install and portable format.  ([DB for ed8_map.fx here](https://github.com/eArmada8/ed8pkg2gltf/raw/main/doc/game_transfer_img/ed8_map_switches.db) / [CSV here](https://github.com/eArmada8/ed8pkg2gltf/raw/main/doc/game_transfer_img/ed8_map_switches.csv).  Also a combined file with cs1/cs2 shaders included here:  [DB](https://github.com/eArmada8/ed8pkg2gltf/raw/main/doc/game_transfer_img/all_shaders.db), [CSV](https://github.com/eArmada8/ed8pkg2gltf/raw/main/doc/game_transfer_img/all_shaders.csv).)
+
+*NOTE: You can also use my search tool written in python, see [here](#materials-search-tool).
 
 4. Open ed8_chr_switches.db with DB Browser (Ctrl-O).  Go to the Browse Data tab.  The shaders should be there, if not, make sure the shaders table is selected in the Table dropdown.
 
@@ -75,6 +77,49 @@ Below, I've cleared multi_uv (this shader is for the shoulders and arms, and whi
 10. Repeat steps 4-9 with the missing materials, "new_kinzoku_collada" and "white_m".  Now when you compile this costume, it will work in CS3!
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/game_transfer_img/01_08.png)
+
+### Materials Search Tool
+
+You may also use my [find_similar_shaders.py](https://raw.githubusercontent.com/eArmada8/ed8pkg2gltf/main/misc/find_similar_shaders.py) (Right-Click, Save As) script to find replacement shaders.  You will also need [all_shaders.csv](https://github.com/eArmada8/ed8pkg2gltf/raw/main/doc/game_transfer_img/all_shaders.csv)  (Right-Click, Save As).  Place both files in the same folder, and run `find_simiar_shaders.py`.  Type in the name of the shader you want to find, and then the game you want to search for.  Here, I will look for the same replacement for ami_m for Alisa, in CS3:
+
+![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/game_transfer_img/02_01.png)
+
+It will create a text file with a report of available shaders and their differences.  The results are ranked, with the most similar shaders at the top and the least similar at the bottom.
+
+```
+Original Shader: ed8_chr.fx#CEA3D5287E9B209B5D3A445DC643297C
+
+Restriction: cs3 is not None
+
+Shaders with 2 differences:
+
+ed8_chr.fx#D434B3C5F3FA2C1FAF79CBA7A317C115: (available in C_CHR009_C02.pkg)
+MULTI_UV_MULTIPLICATIVE_BLENDING_ENANLED: 0
+ALPHA_TESTING_ENABLED: 0
+
+ed8_chr.fx#EA139A7FBBD11BE1CF4EEE7E100A561F: (available in C_CHR013_C03.pkg)
+MULTI_UV_MULTIPLICATIVE_BLENDING_ENANLED: 0
+MULTI_UV_ENANLED: 0
+
+
+Shaders with 3 differences:
+
+ed8_chr.fx#12E95E97335BB5E9123101B561012457: (available in C_CHR000_C01.pkg)
+NORMAL_MAPPING_ENABLED: 0
+MULTI_UV_MULTIPLICATIVE_BLENDING_ENANLED: 0
+MULTI_UV_ENANLED: 0
+
+ed8_chr.fx#1CFEF626225ED17ABED7A578095E3549: (available in C_CHR066_C00.pkg)
+USE_OUTLINE_COLOR: 1
+ALPHA_TESTING_ENABLED: 0
+DOUBLE_SIDED: 1
+
+...
+```
+
+The flags listed are the flags that *differ* between the search query shader and the result shader, with the values of the result shader.  You can see that one of the two top ranked is the #EA13 shader we found earlier using the database, and indeed the only difference is the lack of multi UV which we did not need.  If we did need multi UV but can sacrifice alpha testing and multiplicative blending, we could use #D434.  If we need multiplicative blending but can sacrifice alpha testing and deal with a double-sided shader with outline color, we could use #1CFE.  *There will never be a perfect match, as discussed above - this is always an exercise in compromise.*
+
+*Note: Unlike the search above where I stated it did not matter if you use the unskinned or skinned shader, here I recommend specifically using the skinned shader.  You will be less likely to choose an unskinned shader with no skinned counterpart this way, by avoiding shaders that have `SKINNING_ENABLED: 0`*
 
 ## Miscellaneous
 

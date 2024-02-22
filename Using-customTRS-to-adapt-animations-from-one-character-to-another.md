@@ -1,6 +1,6 @@
 # Using customTRS to adapt animations from one character to another
 
-[Using ED8Inject, it is possible to replace one character with another without too much effort](https://github.com/eArmada8/ed8_inject/wiki/Swapping-costumes-and-characters-using-ED8-Inject).  However, sometimes the animations really ruin in the effect, especially if the skeletons differ significantly between characters.  For example, in a rather extreme character replacement, here I have attempted to replace Randy with Nadia.
+[Using ED8Inject, it is possible to replace one character with another without too much effort](https://github.com/eArmada8/ed8_inject/wiki/Swapping-costumes-and-characters-using-ED8-Inject).  However, sometimes animation incompatibilities really ruin the effect, especially if the skeletons differ significantly between characters.  For example, in a rather extreme character replacement, here I have attempted to replace Randy with Nadia.
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/customTRS_tutorial_img/01_01.png)
 

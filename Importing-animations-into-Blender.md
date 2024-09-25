@@ -61,6 +61,8 @@ To find the animation, first select it in the Outliner.  It belongs to up_point,
 
 - Once you are done, export your animation as .glb and overwrite the original.  build_collada.py will ignore the model inside your .glb and export only the animation data; you do not need to remove the model prior to compile.
 
+*NOTE: If your animation is choppy when playing, be sure to turn off "Optimize Animation Size" in the glTF export options in Blender.*
+
 - [Recompile the model](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial#re-compiling-the-model).
 
 - Note that you *may* need to update ani script with your new start and stop times.  This is beyond the scope of this tutorial; please visit the [Trails Research Group](https://github.com/Trails-Research-Group#trails-of-cold-steel-series) for more information.

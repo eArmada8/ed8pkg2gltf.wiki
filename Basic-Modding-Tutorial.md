@@ -1,6 +1,6 @@
 # Basic Modding Tutorial
 
-Here is a basic modding tutorial for folks who want to get started modding characters in Trails of Cold Steel 3, 4 and 5 (Reverie).  While I have written the toolset to accomodate very complex modding, understanding what is going on under the hood is not necessary for most simple mods.  Here we will do a basic mesh delete, mesh modification (partial delete in this case) and texture replacement.  This tutorial does not have any major spoilers, and is basically safe for someone who has played at least part of Cold Steel III.
+Here is a basic modding tutorial for folks who want to get started modding characters in Trails of Cold Steel 3, 4 and 5 (Reverie).  (There is also experimental support for CS2.)  While I have written the toolset to accommodate very complex modding, understanding what is going on under the hood is not necessary for most simple mods.  Here we will do a basic mesh delete, mesh modification (partial delete in this case) and texture replacement.  This tutorial does not have any major spoilers, and is basically safe for someone who has played at least part of Cold Steel III (honestly safe for anyone at all, even if you have only played part of CS1).
 
 **Note that this is *not* a tutorial on how to use tools like Blender or Paint.NET.**  I will not be teaching basic universal skills - please refer to other tutorials such as those on YouTube etc.  I particularly recommend watching ["3DMigoto Costume Mod Tutorial for Fairy Tail (PC)"](https://www.youtube.com/watch?v=z2nvJzkwHHQ) by Ikaros; while it was made for 3DMigoto, I learned 90% of what I know from that video alone.  I will put some basic steps so that you can still follow along, even if you have no Blender skills, but this tutorial will be much easier with some basic skills.
 
@@ -12,7 +12,7 @@ Here is a basic modding tutorial for folks who want to get started modding chara
 4. [Install the plugin](https://www.youtube.com/watch?v=z2nvJzkwHHQ&t=360s) (Blender -> Edit menu at top -> Preferences -> Add-ons -> Install, click the link for video.)
 5. Download the [ED8 Model Toolset](https://github.com/eArmada8/ed8pkg2gltf/releases)
 6. Run the included "install_python_modules.bat" batch file, which will install all necessary python libraries to use the toolset.
-7. Download a copy of the [compiler](https://github.com/Trails-Research-Group/Doc/releases/download/v0.0/WorkFolder.zip) from the Trails Research Group.  Hereafter this will be referred to as WorkFolder.zip.
+7. Download a copy of the [compiler](https://github.com/Trails-Research-Group/Doc/releases/download/v0.0/WorkFolder.zip) from the Trails Research Group.  Hereafter this will be referred to as WorkFolder.zip.  (*Note:* There is a separate compiler for CS2, currently only available on the Kiseki Modding Discord.  If it is added to github, I will update the links.)
 8. Install [the Windows SDK](https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/).
 9. Obtain a copy of the [tbled editor](https://git.sr.ht/~quf/tocs/tree/trunk/tbled/README.md) by Lukas Himbert, which we will use to read the t_name table.
 
@@ -54,7 +54,9 @@ Before doing any mods, I am actually going to go through re-compiling the model.
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/basic_tutorial_img/02_01.png)
 
-2. Build the COLLADA model by double clicking build_collada.py.
+*For CS2: Instead copy build_collada.py, build_collada_cs2.py, lib_fmtibvb.py, replace_shader_references.py and write_pkg.py into the work folder.  You will need PhyreDummyShaderCreator.exe from WorkFolder.zip in the work folder, and all the files of the CS2 asset processor including the contents of CS2AssetProcessor.zip, PhyreAssetScript.lua and PhyreAssetSpec.xml.*
+
+2. Build the COLLADA model by double clicking build_collada.py.  (For CS2, double click build_collada_cs2.py instead.)
 *NOTE: Again I actually recommend running ```python build_collada.py``` from the command line.*
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/basic_tutorial_img/02_02.png)

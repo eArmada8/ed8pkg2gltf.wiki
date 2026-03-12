@@ -30,6 +30,7 @@ Open {Cold Steel Game Folder}/data/text/dat_en/t_name.tbl.  (File Menu -> Load t
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/basic_tutorial_img/01_03.png)
 
+Find your model.  Here I can see I want "Emma: Hair Accessory" which is C_CHR005_C10.pkg.  (How do I know I do not want "Emma: No Hat" instead?  Experimenting.)
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/basic_tutorial_img/01_04.png)
 

@@ -26,19 +26,19 @@ First, let's get ourselves a model!  I want to mod Emma's default CS4/Reverie co
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/basic_tutorial_img/01_02.png)
 
-Open {Cold Steel Game Folder}/data/text/dat_en/t_name.tbl.  (File Menu -> Load tbl with current schema)  ***WARNING:** t_name.tbl has major spoilers for each game - do not carelessly browse this file if you care about spoilers!*
+2. Open {Cold Steel Game Folder}/data/text/dat_en/t_name.tbl.  (File Menu -> Load tbl with current schema)  ***WARNING:** t_name.tbl has major spoilers for each game - do not carelessly browse this file if you care about spoilers!*
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/basic_tutorial_img/01_03.png)
 
-Find your model.  Here I can see I want "Emma: Hair Accessory" which is C_CHR005_C10.pkg.  (How do I know I do not want "Emma: No Hat" instead?  Experimenting.)
+3. Find your model.  Here I can see I want "Emma: Hair Accessory" which is C_CHR005_C10.pkg.  (How do I know I do not want "Emma: No Hat" instead?  Experimenting.)
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/basic_tutorial_img/01_04.png)
 
-2. (For NISA releases) From the ED8 Model Toolset, grab extract_pka.py and put it in {Cold Steel Game Folder}/data/asset/D3D11, and double-click it.  Press enter when it asks you for the pka and it will default to assets.pka.  Type in C_CHR005_C10.pkg to get Emma: Hair Accessory.
+4. (For NISA releases) From the ED8 Model Toolset, grab extract_pka.py and put it in {Cold Steel Game Folder}/data/asset/D3D11, and double-click it.  Press enter when it asks you for the pka and it will default to assets.pka.  Type in C_CHR005_C10.pkg to get Emma: Hair Accessory.
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/basic_tutorial_img/01_05.png)
 
-3. Copy your extracted model to a folder, with ed8pkg2gltf.py and lib_fmtibvb.py.  Double click ed8pkg2gltf.py and it will decompile your model.  When it is done, you will have a new folder, C_CHR005_C10 with the decompiled model, which I will refer to as the *work folder*.
+5. Copy your extracted model to a folder, with ed8pkg2gltf.py and lib_fmtibvb.py.  Double click ed8pkg2gltf.py and it will decompile your model.  When it is done, you will have a new folder, C_CHR005_C10 with the decompiled model, which I will refer to as the *work folder*.
 
 *NOTE: Instead I actually recommend running ed8pkg2gltf.py from the command line.*  Press Win-R, type "cmd" and [change directories](https://www.howtogeek.com/659411/how-to-change-directories-in-command-prompt-on-windows-10/) to your work folder, then type:
 ```python ed8pkg2gltf.py```
@@ -46,7 +46,7 @@ Python will not report any errors if the script crashes when you double-click th
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/basic_tutorial_img/01_06.png)
 
-4. You can safely delete chr005_c10.bin and chr005_c10.gltf (unless you have other reasons to use them).  We will not be using the glTF model in this tutorial.
+6. You can safely delete chr005_c10.bin and chr005_c10.gltf (unless you have other reasons to use them).  We will not be using the glTF model in this tutorial.
 
 Inside the work folder, you will see 1. assetconv_temp, which has textures, 2. C_CHR005_C10, which has the asset xml and true shaders, 3. meshes, which has the meshes and metadata.json, which has the skeleton and materials and all other metadata required to compile the model files into a working PKG.
 
